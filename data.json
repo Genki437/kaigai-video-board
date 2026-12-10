@@ -145,7 +145,7 @@
       "title": "【海外の反応】日本のサンドイッチは何が違う？パンの国の人たちの食べ比べ",
       "status": "公開予約",
       "publish_at": "2026-12-15 19:00",
-      "updated_at": "2026-12-10 09:03",
+      "updated_at": "2026-12-10 18:19",
       "no": 6,
       "video_drive": "https://drive.google.com/file/d/1__n_NgzwpsGPMmcb08pvvAuk7-Q4YBjU/view?usp=drivesdk",
       "video_sha256": "f6140c8dd4ee6efe7c6320d42c282a52705d232fc1efa90f8c6092963e90be3b",
@@ -159,6 +159,10 @@
         {
           "label": "C_テスト",
           "url": "https://drive.google.com/file/d/1FG6DEWxX7N2_9ArMpC8LCSTkzFbAiSiH/view?usp=drivesdk"
+        },
+        {
+          "label": "E_テスト",
+          "url": "https://drive.google.com/file/d/1GiQvHke4cBT_l9QHaKk7fFriBhtnsE6P/view?usp=drivesdk"
         }
       ],
       "folder_drive": "https://drive.google.com/drive/folders/1U8zxMheM1B_7CcevuyeXEJNrj6HyhhK1"
