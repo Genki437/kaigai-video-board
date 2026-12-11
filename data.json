@@ -8,7 +8,7 @@
       "title": "【海外の反応】「日本のほうが上なんだ」日本ののこぎりを使った海外の木工家の本音",
       "status": "公開済み",
       "publish_at": "2026-11-28 19:00",
-      "updated_at": "2026-12-10 09:15",
+      "updated_at": "2026-12-11 20:37",
       "no": 1,
       "video_drive": "https://drive.google.com/file/d/1d1otIQM7F9G0a4Q9a-hgjPs5FQlS8U1B/view?usp=drivesdk",
       "video_sha256": "4ef84e9d83f2729d555693a5d58d8ddb8a514c083729d5f27153edd18054b5fc",
@@ -29,7 +29,7 @@
       "title": "【海外の反応】お遍路でお接待を受けた外国人たちは、代わりに何を返したのか",
       "status": "公開済み",
       "publish_at": "2026-12-03 19:00",
-      "updated_at": "2026-12-10 09:14",
+      "updated_at": "2026-12-11 20:37",
       "no": 2,
       "video_drive": "https://drive.google.com/file/d/1X-nL_ZK2IMw9CzKZs_YcY6nHEUX1Jy6B/view?usp=drivesdk",
       "video_sha256": "e13b7294fdad9f2ad0377054d2289e4e7becde5f40ddf0897b002b787ad94a13",
@@ -58,7 +58,7 @@
       "title": "【海外の反応】値段も場所も違う旅館に泊まった外国人6組が驚いた部屋・湯・布団",
       "status": "公開済み",
       "publish_at": "2026-12-06 19:00",
-      "updated_at": "2026-12-10 09:10",
+      "updated_at": "2026-12-11 20:37",
       "no": 3,
       "video_drive": "https://drive.google.com/file/d/1ynVnE3cvnjs7WhIGCiJKX4lMxM9g6wJs/view?usp=drivesdk",
       "video_sha256": "4ee8888f986d8e8b431cd223fb2c128fad093e4511727a3f96a11cbefc91395c",
@@ -87,7 +87,7 @@
       "title": "【海外の反応】アメリカの農場と山で働く日本の軽トラ、何年も乗った人の結論",
       "status": "公開済み",
       "publish_at": "2026-12-09 19:00",
-      "updated_at": "2026-12-10 09:08",
+      "updated_at": "2026-12-11 20:37",
       "no": 4,
       "video_drive": "https://drive.google.com/file/d/1OzgrcqO59uEl61Hc5e4fIwsUeRHAIRQX/view?usp=drivesdk",
       "video_sha256": "19d46fac7d96a689d0e814e5b3b59394a3793acaa69c57645c15746d9d8e26ec",
@@ -116,7 +116,7 @@
       "title": "【海外の反応】日本で暮らす海外の人たちの冬支度　なぜ部屋より足元を温める？",
       "status": "公開予約",
       "publish_at": "2026-12-12 19:00",
-      "updated_at": "2026-12-10 23:46",
+      "updated_at": "2026-12-11 20:37",
       "no": 5,
       "video_drive": "https://drive.google.com/file/d/1zHExkNWUFQREoG0SMYnn1gpGJYL3StMQ/view?usp=drivesdk",
       "video_sha256": "fc4a4cfc7747428842ce03184c2196228d240268655dfb167774cc4c5cbaa822",
@@ -145,7 +145,7 @@
       "title": "【海外の反応】日本のサンドイッチは何が違う？パンの国の人たちの食べ比べ",
       "status": "公開予約",
       "publish_at": "2026-12-15 19:00",
-      "updated_at": "2026-12-10 23:59",
+      "updated_at": "2026-12-11 20:37",
       "no": 6,
       "video_drive": "https://drive.google.com/file/d/1__n_NgzwpsGPMmcb08pvvAuk7-Q4YBjU/view?usp=drivesdk",
       "video_sha256": "f6140c8dd4ee6efe7c6320d42c282a52705d232fc1efa90f8c6092963e90be3b",
@@ -166,6 +166,35 @@
         }
       ],
       "folder_drive": "https://drive.google.com/drive/folders/1U8zxMheM1B_7CcevuyeXEJNrj6HyhhK1"
+    },
+    {
+      "project": "ep10_hirugohan",
+      "video_id": "sBCued1pslU",
+      "youtube_url": "https://youtu.be/sBCued1pslU",
+      "title": "【海外の反応】新幹線の駅弁と、家族が持たせた弁当。日本のお昼を食べた海外の人",
+      "status": "公開予約",
+      "publish_at": "2026-12-18 19:00",
+      "updated_at": "2026-12-11 20:39",
+      "no": 7,
+      "video_drive": "https://drive.google.com/file/d/1dqEXWIk1gMxNQp1zzQtkcgu79Lns-Opv/view?usp=drivesdk",
+      "video_sha256": "0f83c16a57f1a3bf0db2b3c535ed4be7fb9e2ba8363cbc1e10fd75002805776c",
+      "thumbnail_drive": "https://drive.google.com/file/d/1XLccFyj2ymZUobYwMq5wXKrZ4HkhWVHU/view?usp=drivesdk",
+      "thumbnail_sha256": "81798ad4b611471e493909bda0e6500daa899f856d9100e88cd61f87643d7a4c",
+      "ab_thumbnails": [
+        {
+          "label": "K5（本登録）",
+          "url": "https://drive.google.com/file/d/1XLccFyj2ymZUobYwMq5wXKrZ4HkhWVHU/view?usp=drivesdk"
+        },
+        {
+          "label": "K4",
+          "url": "https://drive.google.com/file/d/1tTvj-oEjf2NPOK_wvQQjKot0nZ69QWix/view?usp=drivesdk"
+        },
+        {
+          "label": "K6",
+          "url": "https://drive.google.com/file/d/1F3CzLiiodzXZLEu8WMkqI_HkoZeQmoPR/view?usp=drivesdk"
+        }
+      ],
+      "folder_drive": "https://drive.google.com/drive/folders/1FhFNUYUSaQZe5TQCoBLAFTTvWJ0Xho9K"
     }
   ]
 }
