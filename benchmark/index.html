@@ -1,0 +1,2526 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ベンチマーク一覧</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1b;--sub:#6b6a66;--line:#e4e2dc;--acc:#c0392b;--chip:#ecebe6;
+--t1:#1f7a5a;--t2:#b5562b;--t3:#7a4fb0;--t4:#2d6aa8;--t5:#5c6b2e;--t6:#a0446e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#151514;--card:#1f1f1d;--ink:#eceae4;--sub:#a3a19b;--line:#33322f;--chip:#2a2a27}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+header{padding:28px 16px 8px;max-width:1280px;margin:auto}h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:28px 0 10px}
+.lead{color:var(--sub);margin:0}main{max-width:1280px;margin:auto;padding:0 16px 60px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.chip i{font-style:normal;color:var(--sub);margin-left:2px}.chip.on{background:var(--ink);color:var(--bg)}.chip.on i{color:inherit}
+input,select{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+input{flex:1;min-width:160px}.count{color:var(--sub);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.card[data-pinned="1"]{border:2px solid var(--acc)}
+.head{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}.head:hover .nm{text-decoration:underline}
+.av{width:48px;height:48px;border-radius:50%;flex:none;background:var(--chip)}.nm{font-weight:700;font-size:16px;line-height:1.35;flex:1;min-width:0}
+.nm small{display:block;font-weight:400;color:var(--sub);font-size:12px}.go{flex:none;font-size:13px;color:var(--acc);font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.badge{font-size:12px;padding:2px 8px;border-radius:6px;background:var(--chip);white-space:nowrap}
+.t-translate{background:var(--t1);color:#fff}.t-reversal{background:var(--t2);color:#fff}.t-yukkuri{background:var(--t3);color:#fff}
+.t-story{background:var(--t4);color:#fff}.t-tech{background:var(--t5);color:#fff}.t-culture{background:var(--t6);color:#fff}
+.warn{border:1px solid var(--acc);color:var(--acc);background:none}.pin{background:var(--acc);color:#fff}.pick{background:#e8b923;color:#222}
+.note{margin:0;font-size:13px;color:var(--sub);border-left:3px solid var(--acc);padding-left:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0}.stats div{background:var(--bg);border-radius:8px;padding:6px 8px}
+dt{font-size:11px;color:var(--sub)}dd{margin:0;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.best{display:flex;gap:10px;text-decoration:none;color:inherit;font-size:13px;line-height:1.45}.best img{width:128px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none;background:var(--chip)}
+.best b{display:block;font-size:11px;color:var(--sub);font-weight:400}.best em{display:block;font-style:normal;color:var(--acc);font-weight:700;margin-top:2px}
+.bt{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}.best:hover .bt{text-decoration:underline}
+.vids{font-size:13px;color:var(--sub);text-decoration:none;margin-top:auto}.vids:hover{color:var(--acc)}
+.legend{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px;font-size:13px;color:var(--sub)}.legend .badge{margin-right:8px}
+details{margin-top:14px;font-size:13px;color:var(--sub)}summary{cursor:pointer}
+@media (max-width:420px){.stats{grid-template-columns:repeat(2,1fr)}.best img{width:104px}}
+</style></head><body>
+<header>
+<h1>ベンチマーク一覧</h1>
+<p class="lead">世界の茶の間【海外の反応】の参考にする競合チャンネル 111 件。カードの名前を押すとチャンネルが開きます。数字は 2026-12-09 01:43 時点（YouTube Data API）。</p>
+<details><summary>数字の見方と、選び方</summary>
+<ul class="legend"><li><span class="badge t-translate">海外の人の動画を和訳</span>海外の人が日本で食べる・旅する・暮らす動画を訳して見せる型。うちの「実在の動画が主役」に近い。</li><li><span class="badge t-reversal">見下し→逆転</span>「〜ｗ」と笑った側が、時間がたって困る型。伸びるが他国下げが多い。うちは型だけ借りる。</li><li><span class="badge t-yukkuri">ゆっくり・ずんだもん解説</span>合成音声のキャラが掛け合いで解説する型。</li><li><span class="badge t-story">人物の物語（長尺）</span>一人の外国人の来日前後を物語で追う型。</li><li><span class="badge t-tech">技術・ものづくり・企業</span>日本の技術や企業の話に海外の声を添える型。</li><li><span class="badge t-culture">スポーツ・アニメ・音楽</span>選手や作品への海外の反応。映像の権利に注意。</li></ul>
+<p>平均の拡散率＝長尺の再生の中央値÷登録者数（公開7日以上の直近20本）。いちばん伸びた長尺の倍率＝その動画の再生÷登録者数。元気さんの基準は3倍以上。</p>
+<p>「まず見る」は、長尺10分以上・直近90日に5本以上・他国比較が3割未満・長尺の中央値1万回以上の中から、登録者のわりに再生が回っている順に12件を自動で選んだもの。</p>
+<p>顔出しの本人チャンネル、テレビ局、切り抜き、スポーツ実況、直近35日に投稿の無いチャンネルは外しています。候補は、既に調べた約120件と、2026-11-29 にYouTubeの検索（海外ネキ・初来日・日本食・5秒後など14語）で見つけた約110件から選びました。</p>
+<p>型の分類は直近の長尺タイトルの言葉から自動で付けたものです。ずれていることがあります。</p>
+</details>
+</header>
+<main>
+<h2>元気さんが渡したチャンネル</h2>
+<div class="grid"><article class="card" data-type="reversal" data-pick="0" data-pinned="1"
+ data-subs="26700" data-med="396167" data-bestx="77.4" data-avgx="14.84" data-min="34.2"
+ data-created="2026-02-18" data-foreign="0.8" data-name="おもてなしjapan">
+ <a class="head" href="https://www.youtube.com/@omotenasi-japan" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/ewmH3-vySrPnfhCIparOMRKQ2WNpQ9blHdxMJGXt0sM9KKPTJhXsp3QDrJQGxT0mTpwVYleT2lM=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">おもてなしJAPAN<small>@omotenasi-japan</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-reversal">見下し→逆転</span><span class="badge warn" title="直近の長尺タイトルのうち、中国・韓国を出すものの割合">他国比較 80%</span><span class="badge pin">元気さん指定</span></div>
+ <p class="note">元気さん指定。長尺30〜45分の「見下し→時間がたって逆転」型。再生は大きいが、他国を下げる筋書きが中心なので、うちは型（疑う声→時間の経過→結果）だけ借りる。</p>
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>2.7万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>39.6万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>14.84倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>34.2分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>13本</dd></div>
+  <div><dt>開設</dt><dd>2026-02</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=K5h68SBuLq8" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/K5h68SBuLq8/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>「クジラかわいそーーｗｗ」反捕鯨団体が30年間日本を猛批判→7年後、サメ被害が拡大し日本に土下座した理由【海外の反応】<em>207万回・登録者の77.4倍・45分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@omotenasi-japan/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="1"
+ data-subs="29200" data-med="54162" data-bestx="5.4" data-avgx="1.85" data-min="8.5"
+ data-created="2018-11-14" data-foreign="0.0" data-name="ゆっくりニュース速報">
+ <a class="head" href="https://www.youtube.com/@ゆっくりニュース速報" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/BssEYeT-gaARXadjjhFauzDdpO57B_P1X3ZWITjcl46cB-uivy_F2l4_A8CwQjHF6Nn1IZLqFH8=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">ゆっくりニュース速報<small>@ゆっくりニュース速報</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span><span class="badge pin">元気さん指定</span></div>
+ <p class="note">元気さん指定。海外の人が日本の食を食べる動画を訳して見せる8分の型。「海外の実在の動画が主役」のうちの方針にいちばん近い。題材は毎回1品・1店に絞っている。</p>
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>2.9万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>5.4万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>1.85倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>8.5分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>5本</dd></div>
+  <div><dt>開設</dt><dd>2018-11</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=1L0MInruvxY" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/1L0MInruvxY/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】日本の食堂の定食が海外ネキにバレる！【日本食】<em>15.7万回・登録者の5.4倍・9分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@ゆっくりニュース速報/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article></div>
+<h2>すべての候補</h2>
+<div class="bar">
+ <button class="chip on" data-f="all">すべて <i>109</i></button>
+ <button class="chip" data-f="pick">まず見る <i>12</i></button>
+ <button class="chip" data-f="translate" title="海外の人が日本で食べる・旅する・暮らす動画を訳して見せる型。うちの「実在の動画が主役」に近い。">海外の人の動画を和訳 <i>52</i></button><button class="chip" data-f="reversal" title="「〜ｗ」と笑った側が、時間がたって困る型。伸びるが他国下げが多い。うちは型だけ借りる。">見下し→逆転 <i>6</i></button><button class="chip" data-f="yukkuri" title="合成音声のキャラが掛け合いで解説する型。">ゆっくり・ずんだもん解説 <i>11</i></button><button class="chip" data-f="story" title="一人の外国人の来日前後を物語で追う型。">人物の物語（長尺） <i>7</i></button><button class="chip" data-f="tech" title="日本の技術や企業の話に海外の声を添える型。">技術・ものづくり・企業 <i>13</i></button><button class="chip" data-f="culture" title="選手や作品への海外の反応。映像の権利に注意。">スポーツ・アニメ・音楽 <i>22</i></button>
+ <input id="q" type="search" placeholder="チャンネル名でさがす">
+ <select id="sort">
+  <option value="default">おすすめ順</option>
+  <option value="avgx">平均の拡散率が高い順</option>
+  <option value="bestx">いちばん伸びた動画の倍率順</option>
+  <option value="med">長尺の再生（中央値）が多い順</option>
+  <option value="subs">登録者が多い順</option>
+  <option value="created">開設が新しい順</option>
+ </select>
+ <label class="count"><input type="checkbox" id="nof" style="flex:none;min-width:0"> 他国比較の多いものを隠す</label>
+ <span class="count" id="cnt"></span>
+</div>
+<div class="grid" id="all"><article class="card" data-type="translate" data-pick="1" data-pinned="0"
+ data-subs="2610" data-med="235736" data-bestx="90.3" data-avgx="90.32" data-min="10.8"
+ data-created="2024-03-26" data-foreign="0.08" data-name="世界が驚くニッポン【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@sekaiodorokijapan" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/vp8w1SWFpesFLgN3BfR_6_fNsDut1CUt6zVa-MLayJLTGaNSMassULlbCBK810k6kT66kV3esg=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">世界が驚くニッポン【海外の反応】<small>@sekaiodorokijapan</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span><span class="badge pick">まず見る</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>2,610</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>23.6万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>90.32倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>10.8分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>12本</dd></div>
+  <div><dt>開設</dt><dd>2024-03</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=8bmjsQhec9s" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/8bmjsQhec9s/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「日本よアメリカを変えてくれ！」スシローNY1号店がチップ不要導入で米国の価値観が崩壊、1皿5ドル論争まで勃発<em>23.6万回・登録者の90.3倍・10分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@sekaiodorokijapan/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="1" data-pinned="0"
+ data-subs="1370" data-med="37631" data-bestx="93.6" data-avgx="27.47" data-min="24.0"
+ data-created="2015-10-19" data-foreign="0.0" data-name="日本の誇り">
+ <a class="head" href="https://www.youtube.com/@nihon-no-hokori-q1m" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/Qhoc4a_gbyVMs8dHRtu0n1YakZBZzO4bIWONOI2We8DhxgDDyJYJt4w0II0hY_q36CTbckib=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">日本の誇り<small>@nihon-no-hokori-q1m</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span><span class="badge pick">まず見る</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>1,370</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>3.8万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>27.47倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>24分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>32本</dd></div>
+  <div><dt>開設</dt><dd>2015-10</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=4sSAW4SSCo8" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/4sSAW4SSCo8/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「本国よりウマい…」外国人たちが日本の職人魂に敗北した瞬間<em>12.8万回・登録者の93.6倍・20分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@nihon-no-hokori-q1m/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="story" data-pick="1" data-pinned="0"
+ data-subs="15100" data-med="410796" data-bestx="79.9" data-avgx="27.21" data-min="10.5"
+ data-created="2011-12-18" data-foreign="0.0" data-name="東城 凛">
+ <a class="head" href="https://www.youtube.com/@rintojo_official" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/PoDtukwZe7B1C7QqoPN5AP3agPOk1mU9iO8K92E_nmbxubksXenGRRXWwYCqazNBzByQmSOu=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">東城 凛<small>@rintojo_official</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-story">人物の物語（長尺）</span><span class="badge pick">まず見る</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>1.5万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>41.1万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>27.21倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>10.5分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>6本</dd></div>
+  <div><dt>開設</dt><dd>2011-12</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=AGDOkwsjmHY" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/AGDOkwsjmHY/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>「心まで持っていかれた…」外国人が何度も&quot;日本に舞い戻る&quot;理由はコレ<em>121万回・登録者の79.9倍・11分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@rintojo_official/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="1" data-pinned="0"
+ data-subs="979" data-med="24960" data-bestx="82.9" data-avgx="25.5" data-min="18.9"
+ data-created="2026-05-11" data-foreign="0.0" data-name="きららと先生【海外反応】">
+ <a class="head" href="https://www.youtube.com/@reaction-h2h" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/j-tE-bVpufWJy7ecBWqPwcL827JffgfdxSgneTeOZLHHTjxaLMqWb5C1JrMEDx-aPZb-EZgDog=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">きららと先生【海外反応】<small>@reaction-h2h</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span><span class="badge pick">まず見る</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>979</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>2.5万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>25.5倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>18.9分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>9本</dd></div>
+  <div><dt>開設</dt><dd>2026-05</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=YoL6ZTigHLM" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/YoL6ZTigHLM/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>「今、日本語喋ったのお前？」海外セレブも日本語に夢中！？今、世界で日本語がブームに！！！【海外の反応】<em>8.1万回・登録者の82.9倍・20分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@reaction-h2h/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="1" data-pinned="0"
+ data-subs="3440" data-med="85007" data-bestx="39.4" data-avgx="24.71" data-min="14.0"
+ data-created="2026-06-19" data-foreign="0.0" data-name="福ちゃんねる【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@福ちゃんねる海外の反応" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/-07RhCu9pa1mNTwOuzh3zuSrQBxyDPVrKls82RiKCoxLKiov7hNIW1FImHAZ6QSw4qpwsHIr=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">福ちゃんねる【海外の反応】<small>@福ちゃんねる海外の反応</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span><span class="badge pick">まず見る</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>3,440</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>8.5万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>24.71倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>14分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>12本</dd></div>
+  <div><dt>開設</dt><dd>2026-06</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=jNcYv4tcCZI" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/jNcYv4tcCZI/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「日本に来て人生が変わった」外国人が日本で涙が止まらなくなった理由とは...<em>13.5万回・登録者の39.4倍・16分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@福ちゃんねる海外の反応/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="1" data-pinned="0"
+ data-subs="4640" data-med="107720" data-bestx="151.0" data-avgx="23.22" data-min="37.0"
+ data-created="2026-11-09" data-foreign="0.0" data-name="最高japan">
+ <a class="head" href="https://www.youtube.com/@最高japan-p2j" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/YYJZMLRflvMtPIbf7AfBRfz47HXVXp03E1G2ekpY63Dgni0JdfkmG65ZKpC9F2rGh2sjv-xr8A=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">最高JAPAN<small>@最高japan-p2j</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span><span class="badge pick">まず見る</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>4,640</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>10.8万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>23.22倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>37分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>21本</dd></div>
+  <div><dt>開設</dt><dd>2026-11</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=RpcN3saqaUU" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/RpcN3saqaUU/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>「こんな夜を子どもと歩けるなんて…」アメリカ人家族が日本の治安に衝撃【海外の反応】【海外の反応】5002<em>70.0万回・登録者の151倍・46分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@最高japan-p2j/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="culture" data-pick="1" data-pinned="0"
+ data-subs="9170" data-med="191188" data-bestx="85.2" data-avgx="20.85" data-min="16.1"
+ data-created="2025-07-30" data-foreign="0.07" data-name="スポーツメモリー【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@sports-memory" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/_gxC0ut0kUUP6xxxS-ORxTIQs-BK5PBwTwsyERVKRDbEfe0pxM0FNZPXyQ3N2uF51vWVtJSdTw=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">スポーツメモリー【海外の反応】<small>@sports-memory</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-culture">スポーツ・アニメ・音楽</span><span class="badge pick">まず見る</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>9,170</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>19.1万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>20.85倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>16.1分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>15本</dd></div>
+  <div><dt>開設</dt><dd>2025-07</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=uXsmoxUyuYM" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/uXsmoxUyuYM/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「もう全員一度日本に行かせろ！」メジャーでクビになった投手が日本で覚醒した結果…全米が絶賛した本当の理由<em>78.1万回・登録者の85.2倍・13分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@sports-memory/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="1" data-pinned="0"
+ data-subs="10400" data-med="210607" data-bestx="187.5" data-avgx="20.25" data-min="38.1"
+ data-created="2026-10-14" data-foreign="0.0" data-name="世界の輝きjapan【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@sekainokagayaki" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/UOJGEgohEDoHCN7bQuuxmXoW8Jz7D8rLjrxrizifNxvMr439KSuYnmrLCLLx2JflN2ZIZGRE=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">世界の輝きJAPAN【海外の反応】<small>@sekainokagayaki</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span><span class="badge pick">まず見る</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>1.0万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>21.1万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>20.25倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>38.1分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>19本</dd></div>
+  <div><dt>開設</dt><dd>2026-10</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=JT80a8IEu2s" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/JT80a8IEu2s/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「おい!!その魚に何をしてるんだ!?」 丸ごとの魚が売れないアメリカの町のスーパーで、日本の魚屋の娘が始めた“無料のサービス”とは・・<em>195万回・登録者の187.5倍・32分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@sekainokagayaki/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="1" data-pinned="0"
+ data-subs="3630" data-med="67323" data-bestx="80.6" data-avgx="18.55" data-min="36.8"
+ data-created="2026-07-23" data-foreign="0.0" data-name="未来ジャパン">
+ <a class="head" href="https://www.youtube.com/@miraijapan_1" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/FQ3EwaaqesU_-Q7HTYAju9IcFBgOa23_qeuaY8Zd7J38Bow0Eaceeb1ZntcSzDHCaLKjJeTi=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">未来ジャパン<small>@miraijapan_1</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span><span class="badge pick">まず見る</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>3,630</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>6.7万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>18.55倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>36.8分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>7本</dd></div>
+  <div><dt>開設</dt><dd>2026-07</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=33PiNYsrKZc" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/33PiNYsrKZc/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>同じチェックインでこの温度差？日本で感じた接客をコントに#コント #航空会社 #空港 #外国人の反応 #日本の接客 #日本旅行 #日本グルメ #自販機<em>29.3万回・登録者の80.6倍・1分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@miraijapan_1/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="culture" data-pick="1" data-pinned="0"
+ data-subs="1990" data-med="28954" data-bestx="364.9" data-avgx="14.55" data-min="12.2"
+ data-created="2026-04-15" data-foreign="0.0" data-name="ヤタ放送局">
+ <a class="head" href="https://www.youtube.com/@ヤタ放送局" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/UkkRQNv5NBtujJvFeGHzbv6YTly25nO4HxQstEA-Ea2Bbs-sylPkfyZ0tcEuDOnR3r1-MjjnXFY=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">ヤタ放送局<small>@ヤタ放送局</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-culture">スポーツ・アニメ・音楽</span><span class="badge pick">まず見る</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>1,990</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>2.9万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>14.55倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>12.2分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>22本</dd></div>
+  <div><dt>開設</dt><dd>2026-04</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=o-Gh9wMLOkk" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/o-Gh9wMLOkk/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「ウイスキーはスコットランド発祥！」本場の愛好家がジャパニーズウイスキーを品定めした結果w<em>72.6万回・登録者の364.9倍・18分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@ヤタ放送局/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="culture" data-pick="1" data-pinned="0"
+ data-subs="4100" data-med="59079" data-bestx="224.5" data-avgx="14.41" data-min="14.0"
+ data-created="2026-11-04" data-foreign="0.2" data-name="鳥肌ジャパン">
+ <a class="head" href="https://www.youtube.com/@torihadajapan" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/W_hBIhVtBrdN_SlhECm9SM8bQlQQ_i5Cu2QeRTTIQUdEagscQ7gmrRT6MOFloiUfsRHbHskFCQ=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">鳥肌ジャパン<small>@torihadajapan</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-culture">スポーツ・アニメ・音楽</span><span class="badge pick">まず見る</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>4,100</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>5.9万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>14.41倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>14分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>47本</dd></div>
+  <div><dt>開設</dt><dd>2026-11</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=EYTYtD_aw2g" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/EYTYtD_aw2g/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「なぜ観客が日本語で歌えるんだ!?」1979年東京公演、フレディと大合唱する日本の観客に外国人が鳥肌を立てた理由【Queen・手をとりあって】<em>92.0万回・登録者の224.5倍・14分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@torihadajapan/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="culture" data-pick="1" data-pinned="0"
+ data-subs="3360" data-med="36923" data-bestx="287.8" data-avgx="10.99" data-min="16.4"
+ data-created="2026-11-01" data-foreign="0.2" data-name="世界共感tv">
+ <a class="head" href="https://www.youtube.com/@sekai-kyokan-tv" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/Igz43caDLxFIge9wGe02hBC5FbB2EMxS4PwttsUaCDZEO_s1zVA1ctl0tbNEQlb0Ox8SZ8u6rA=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">世界共感TV<small>@sekai-kyokan-tv</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-culture">スポーツ・アニメ・音楽</span><span class="badge pick">まず見る</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>3,360</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>3.7万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>10.99倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>16.4分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>35本</dd></div>
+  <div><dt>開設</dt><dd>2026-11</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=71Hy3klcpFU" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/71Hy3klcpFU/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「オッペンハイマーのあの場面より背筋が凍った」拍手していたアメリカの客席が静まり返った…ゴジラ-0.0が70年で初めて見せた&quot;原爆&quot;に海外の評論家まで唸った結果<em>96.7万回・登録者の287.8倍・13分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@sekai-kyokan-tv/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="reversal" data-pick="0" data-pinned="0"
+ data-subs="737" data-med="76008" data-bestx="1254.0" data-avgx="103.13" data-min="12.8"
+ data-created="2025-11-03" data-foreign="0.33" data-name="ニッポン再発見【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@rediscover-ch" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/kRaK6bhzDvnWqRLoAGgtCxNQrXuqH_p-oFH0CZcUtG8f872RN6O8rK_U-hhcZSJNOZjRWWVA=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">ニッポン再発見【海外の反応】<small>@rediscover-ch</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-reversal">見下し→逆転</span><span class="badge warn" title="直近の長尺タイトルのうち、中国・韓国を出すものの割合">他国比較 33%</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>737</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>7.6万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>103.13倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>12.8分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>29本</dd></div>
+  <div><dt>開設</dt><dd>2025-11</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=PCg0BZxn0XA" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/PCg0BZxn0XA/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「おもちゃ」とバカにされた日本の軽トラ…アメリカ人が「うちのUTVが笑えてくる」と言い出した理由<em>92.4万回・登録者の1254倍・12分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@rediscover-ch/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="907" data-med="19626" data-bestx="313.2" data-avgx="21.64" data-min="15.6"
+ data-created="2025-04-02" data-foreign="0.64" data-name="ダルマ号外">
+ <a class="head" href="https://www.youtube.com/@darumagougai" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/wL6PgDVxStDjwtVWd3_SZWvfULUs_Y5_K-5lo5-Bq2SZluPoxOKs-CT1MRgTwNXHbZbeb6ltlqk=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">ダルマ号外<small>@darumagougai</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span><span class="badge warn" title="直近の長尺タイトルのうち、中国・韓国を出すものの割合">他国比較 64%</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>907</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>2.0万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>21.64倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>15.6分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>11本</dd></div>
+  <div><dt>開設</dt><dd>2025-04</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=jPpG8xClQDU" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/jPpG8xClQDU/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「殴られても謝罪ゼロ」中国でアゴに肘を食らいメンタル崩壊した英国人、道を聞いただけの日本で知らない女の車に乗せられ絶句、英国人40万人が驚愕した理由<em>28.4万回・登録者の313.2倍・12分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@darumagougai/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="yukkuri" data-pick="0" data-pinned="0"
+ data-subs="5370" data-med="110179" data-bestx="65.1" data-avgx="20.52" data-min="9.8"
+ data-created="2026-01-23" data-foreign="0.33" data-name="ゆっくり海外から見た日本">
+ <a class="head" href="https://www.youtube.com/@ゆっくり海外から見た日本" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/FdS40p6tfqaT8-VF511BoGDk-pt-U8GIVZgvseyEvVte6MFTBKH3G9uEmJb8K79bd6nuy_coBQ=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">ゆっくり海外から見た日本<small>@ゆっくり海外から見た日本</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-yukkuri">ゆっくり・ずんだもん解説</span><span class="badge warn" title="直近の長尺タイトルのうち、中国・韓国を出すものの割合">他国比較 33%</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>5,370</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>11.0万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>20.52倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>9.8分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>35本</dd></div>
+  <div><dt>開設</dt><dd>2026-01</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=rg79MjvGVKo" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/rg79MjvGVKo/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【大豆ミート】ワーホリ日本人「なぜ日本では、ヴィーガンやベジタリアンがあまり身近じゃないんだろう？」➡︎日本人「1000年前から〇〇があるから」【海外　日本　ゆっくり】<em>35.0万回・登録者の65.1倍・9分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@ゆっくり海外から見た日本/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="3290" data-med="62171" data-bestx="326.5" data-avgx="18.9" data-min="18.2"
+ data-created="2026-09-06" data-foreign="1.0" data-name="核心のジャパン">
+ <a class="head" href="https://www.youtube.com/@kakusin-japan" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/QDce5QEHkqpxLdf78vDso98qgYlL8QF9S4frdsKJpdP5Eutcgu22401vVINNAZqUdHo_hH6v5Q=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">核心のジャパン<small>@kakusin-japan</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span><span class="badge warn" title="直近の長尺タイトルのうち、中国・韓国を出すものの割合">他国比較 100%</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>3,290</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>6.2万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>18.9倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>18.2分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>49本</dd></div>
+  <div><dt>開設</dt><dd>2026-09</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=NAQXPYPaC_U" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/NAQXPYPaC_U/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「日本人旅行客の態度は最悪です」テレビ番組で富裕層の中国人が日本人を批判した５分後…真実を知り絶句<em>107万回・登録者の326.5倍・18分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@kakusin-japan/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="culture" data-pick="0" data-pinned="0"
+ data-subs="654" data-med="8197" data-bestx="538.4" data-avgx="12.53" data-min="10.1"
+ data-created="2026-11-15" data-foreign="0.07" data-name="世界が味方したニッポン">
+ <a class="head" href="https://www.youtube.com/@mikata-nippon" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/jIJsvkI9oRiY5yfUtWyw5wVHFn3isUue4fZEthE3ABcykx6qvCD3iFFduIa3yZNtV3dQjpqU=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">世界が味方したニッポン<small>@mikata-nippon</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-culture">スポーツ・アニメ・音楽</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>654</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>8,197</dd></div>
+  <div><dt>平均の拡散率</dt><dd>12.53倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>10.1分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>19本</dd></div>
+  <div><dt>開設</dt><dd>2026-11</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=vtgmV16grMs" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/vtgmV16grMs/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「日本は、あなたが指図できる国ではありません」 米国人が東京在住の外国人にそう返した理由…英語で道を聞く外国人への不満に「日本のXは本当に醜い」「123か国中96位」<em>35.2万回・登録者の538.4倍・11分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@mikata-nippon/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="culture" data-pick="0" data-pinned="0"
+ data-subs="873" data-med="10553" data-bestx="50.0" data-avgx="12.09" data-min="10.0"
+ data-created="2016-05-07" data-foreign="0.07" data-name="ぷくまるにっぽん日和【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@pukumaru_nippon_biyori" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/Hl-cJ30Lt2vJNS3LIPdvCYl4z1PIfIaSL_UXOihWWXNUrHs8fbgU5eiJ4cTj-ZlwPrs6dYJ8=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">ぷくまるにっぽん日和【海外の反応】<small>@pukumaru_nippon_biyori</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-culture">スポーツ・アニメ・音楽</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>873</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>1.1万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>12.09倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>10分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>17本</dd></div>
+  <div><dt>開設</dt><dd>2016-05</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=SEPOzaLhTVg" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/SEPOzaLhTVg/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「日本の天才を見つけた」ピアノ1台で東京ドームに挑んだ藤井風。海外ファンが圧倒された、その唯一無二の存在感。<em>4.4万回・登録者の50倍・9分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@pukumaru_nippon_biyori/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="814" data-med="9711" data-bestx="198.5" data-avgx="11.93" data-min="16.3"
+ data-created="2026-08-14" data-foreign="0.0" data-name="ずんだ中継">
+ <a class="head" href="https://www.youtube.com/@zundachukei" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/qlwOCLDSYvE_9SV7TtfoZnNSr9QNuvja2R-Sqh6t2-kGvxz7VdLrrXV3yHwzv5YLkeX4JuBdQQ=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">ずんだ中継<small>@zundachukei</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>814</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>9,711</dd></div>
+  <div><dt>平均の拡散率</dt><dd>11.93倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>16.3分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>37本</dd></div>
+  <div><dt>開設</dt><dd>2026-08</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=sKtnEKz6HdY" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/sKtnEKz6HdY/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】日本の良さを知ってしまった外国人の反応<em>16.2万回・登録者の198.5倍・18分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@zundachukei/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="reversal" data-pick="0" data-pinned="0"
+ data-subs="5180" data-med="59136" data-bestx="91.3" data-avgx="11.42" data-min="20.2"
+ data-created="2026-01-19" data-foreign="0.0" data-name="【海外の反応】世界は日本をどう思う">
+ <a class="head" href="https://www.youtube.com/@whatdosetheworldthinkof-japan" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/rnGay0a_khjPvUIad6yxILKS_J0vD3zEZyELSTWv5Eq50mAQVpMWZvA9XsdORaXdzSNpTyXeKiA=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">【海外の反応】世界は日本をどう思う<small>@whatdosetheworldthinkof-japan</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-reversal">見下し→逆転</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>5,180</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>5.9万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>11.42倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>20.2分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>50本</dd></div>
+  <div><dt>開設</dt><dd>2026-01</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=AtZM_thhIZQ" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/AtZM_thhIZQ/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「軽々しく『核で石器時代に戻せ』と言っちゃいけない」80年『落とした側』で原爆を見てきた米人がゴジラ-0.0で初めて『落とされる側』の席に座った→日本人「描いてくれただけでスッとした」<em>47.3万回・登録者の91.3倍・23分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@whatdosetheworldthinkof-japan/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="1550" data-med="15261" data-bestx="179.9" data-avgx="9.85" data-min="20.9"
+ data-created="2026-06-09" data-foreign="1.0" data-name="旅くらべ【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@tabikurabe" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/9cVWNbjbf2iQUANsnq3kEhlwV65nNNYUNe6ojruaEGNTTXgKkaoGjTmjqvWSTaTAwnYrYvU5a1Y=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">旅くらべ【海外の反応】<small>@tabikurabe</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span><span class="badge warn" title="直近の長尺タイトルのうち、中国・韓国を出すものの割合">他国比較 100%</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>1,550</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>1.5万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>9.85倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>20.9分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>5本</dd></div>
+  <div><dt>開設</dt><dd>2026-06</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=4gVidu6baK8" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/4gVidu6baK8/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>「中国に、初日でやられた」ポーランド人カップルが、羽田で“ほっとした”理由。新幹線では「日本の完勝」【海外の反応】<em>27.9万回・登録者の179.9倍・22分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@tabikurabe/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="2150" data-med="20029" data-bestx="97.6" data-avgx="9.32" data-min="14.8"
+ data-created="2025-08-15" data-foreign="0.07" data-name="日本と世界の声">
+ <a class="head" href="https://www.youtube.com/@nihontosekainokoe" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/X0ApkM2IauFivbxjkjkL9zdBoScxabRpDj04iw9uoYOTe_YBraamAeBwvtJKETMbGpsCeeCMDg=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">日本と世界の声<small>@nihontosekainokoe</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>2,150</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>2.0万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>9.32倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>14.8分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>32本</dd></div>
+  <div><dt>開設</dt><dd>2025-08</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=ylJOCwj5xl4" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/ylJOCwj5xl4/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】反米と言われたゴジラ-0.0 アメリカの映画館では「針が落ちる音が聞こえた」「人生で一番泣いた」「米国のスタジオは恥ずかしい」【ネタバレあり】<em>21.0万回・登録者の97.6倍・11分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@nihontosekainokoe/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="1650" data-med="14222" data-bestx="116.2" data-avgx="8.62" data-min="19.1"
+ data-created="2026-10-04" data-foreign="0.0" data-name="nippon最高劇場【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@nippon最高劇場海外の反" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/Rp5twJjkNw0oLDfy3zDt_BcvVLKmmg29rMZHU8PWLnBwuTBRBiPUvJNLuGenrH07isf_Mysk7ek=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">NIPPON最高劇場【海外の反応】<small>@nippon最高劇場海外の反</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>1,650</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>1.4万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>8.62倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>19.1分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>50本</dd></div>
+  <div><dt>開設</dt><dd>2026-10</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=2simrbegsRI" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/2simrbegsRI/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「日本のファンの馬への愛は特別だ」外国馬が1・2着のジャパンカップ、なのに世界が見ていたのは7万9千人の府中…！<em>19.2万回・登録者の116.2倍・19分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@nippon最高劇場海外の反/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="8360" data-med="55388" data-bestx="16.2" data-avgx="6.63" data-min="1.1"
+ data-created="2026-05-03" data-foreign="0.0" data-name="japanに恋してこうなった">
+ <a class="head" href="https://www.youtube.com/@japan-changed-me" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/YY2bBC7JgLY8I6iTHaRtGWY_SSyNvnXXF0od9zIQuZW9wi1gWnSMYLdeerXlrbKRRQhVpfP6DoQ=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">JAPANに恋してこうなった<small>@japan-changed-me</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>8,360</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>5.5万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>6.63倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>1.1分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>11本</dd></div>
+  <div><dt>開設</dt><dd>2026-05</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=M-RRrs1fXvk" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/M-RRrs1fXvk/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>㊗️10万回再生!!５年越しの日本旅行！外国人が抱いた劣等感#外国人の反応 #海外の反応 #日本称賛 #日本旅行<em>13.5万回・登録者の16.2倍・1分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@japan-changed-me/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="tech" data-pick="0" data-pinned="0"
+ data-subs="2780" data-med="17835" data-bestx="88.7" data-avgx="6.42" data-min="8.7"
+ data-created="2023-12-05" data-foreign="0.0" data-name="海外の反応ch">
+ <a class="head" href="https://www.youtube.com/@ch-cr6ke" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/ZR2cBeo7lu7YjcmDqJ4svrscxpF48LWXEQ7_vqjY4QjwFms31VPST290QZiBmrcwgq76xlvPHyM=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">海外の反応ch<small>@ch-cr6ke</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-tech">技術・ものづくり・企業</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>2,780</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>1.8万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>6.42倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>8.7分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>40本</dd></div>
+  <div><dt>開設</dt><dd>2023-12</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=FE48ASEdUUU" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/FE48ASEdUUU/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】なんだこの新幹線!! ハローキティ新幹線を見た外国人観光客の反応<em>24.7万回・登録者の88.7倍・8分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@ch-cr6ke/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="3860" data-med="24335" data-bestx="114.9" data-avgx="6.3" data-min="27.5"
+ data-created="2026-04-22" data-foreign="0.0" data-name="これがjapan【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@これがjapan海外の反応" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/vZQTV22qZ_M0N8r790x9t9GCrnn-6NkDAlE7ELcRJr9xVtYlq322X8dqaXoguh0DpruM5v_p=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">これがJAPAN【海外の反応】<small>@これがjapan海外の反応</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>3,860</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>2.4万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>6.3倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>27.5分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>48本</dd></div>
+  <div><dt>開設</dt><dd>2026-04</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=TW_HbzZYngk" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/TW_HbzZYngk/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「日本に来たら今までの常識が覆った…」念願の日本旅行を実現するため貯金を重ねたイギリス人一家！食事・人柄・治安・マナーが母国と違いすぎて絶句<em>44.3万回・登録者の114.9倍・24分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@これがjapan海外の反応/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="1320" data-med="7366" data-bestx="9.5" data-avgx="5.58" data-min="6.7"
+ data-created="2023-08-29" data-foreign="0.0" data-name="ドキドキジャパン
+">
+ <a class="head" href="https://www.youtube.com/@dokidokijapan-1" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/_lMg7bAbE3ym2uNjqOoyxtslydVpnEOpbxLlc5RgqBK9snIfYF9kVv-wzchvbLPRGXJZZyiiBl4=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">ドキドキジャパン
+<small>@dokidokijapan-1</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>1,320</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>7,366</dd></div>
+  <div><dt>平均の拡散率</dt><dd>5.58倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>6.7分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>3本</dd></div>
+  <div><dt>開設</dt><dd>2023-08</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=2bazpkaOML8" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/2bazpkaOML8/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】近づかなかった柴犬が背中に!? 秋田犬と柴犬に夢中になった旅人たち<em>1.3万回・登録者の9.5倍・8分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@dokidokijapan-1/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="tech" data-pick="0" data-pinned="0"
+ data-subs="1050" data-med="5658" data-bestx="312.4" data-avgx="5.39" data-min="18.3"
+ data-created="2026-03-16" data-foreign="0.53" data-name="nipponすごすぎ劇場【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@賞賛系" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/wvPUXBYENzxoFCKm7_6i3WZXNoJOSzdU-EIA-ZI2X5Oc4ZiJCHLzkL4WjihGFUEt-5EIaR8q=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">NIPPONすごすぎ劇場【海外の反応】<small>@賞賛系</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-tech">技術・ものづくり・企業</span><span class="badge warn" title="直近の長尺タイトルのうち、中国・韓国を出すものの割合">他国比較 53%</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>1,050</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>5,658</dd></div>
+  <div><dt>平均の拡散率</dt><dd>5.39倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>18.3分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>17本</dd></div>
+  <div><dt>開設</dt><dd>2026-03</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=TbTjiqbQQ4c" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/TbTjiqbQQ4c/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「同じアジアとは思えない…」中国観光から初来日したアメリカ人夫婦が日本の鉄道に乗って絶句した衝撃の真相とは！？<em>32.8万回・登録者の312.4倍・24分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@賞賛系/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="17100" data-med="89457" data-bestx="35.0" data-avgx="5.23" data-min="18.5"
+ data-created="2025-09-04" data-foreign="0.0" data-name="柴きつねjapan【一味違う海外の反応チャンネル】">
+ <a class="head" href="https://www.youtube.com/@柴きつねjapan-x9y" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/ZWlnZnE007PkPigzhj5mOc26nhax7EwSz5T5e8nMnx8Tom1gceRIOmNoM0JyibdmtfzDG-Q3=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">柴きつねJAPAN【一味違う海外の反応チャンネル】<small>@柴きつねjapan-x9y</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>1.7万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>8.9万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>5.23倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>18.5分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>27本</dd></div>
+  <div><dt>開設</dt><dd>2025-09</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=UmWpGTC2XN8" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/UmWpGTC2XN8/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「日本語しゃべれるの!?」海外スターの意外な日本語力に周囲騒然。世界スターたちの日本愛。<em>59.8万回・登録者の35倍・15分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@柴きつねjapan-x9y/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="20600" data-med="106991" data-bestx="22.0" data-avgx="5.19" data-min="25.9"
+ data-created="2026-02-17" data-foreign="0.0" data-name="日本びっくり速報【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@日本びっくり速報" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/7iLyQQFm0HAhOIftFmSfRej_Pb_abUDBsuJy3HakJSuVbfxtmET2U0Eg_JZShpKI1A53MJQaBP0=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">日本びっくり速報【海外の反応】<small>@日本びっくり速報</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>2.1万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>10.7万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>5.19倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>25.9分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>40本</dd></div>
+  <div><dt>開設</dt><dd>2026-02</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=9l5fbcz6Znc" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/9l5fbcz6Znc/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「このイヌ、只者じゃないぞ…！」日本の柴犬に外国人が熱狂！普通の犬とは違う&quot;異色&quot;の魅力とは？<em>45.3万回・登録者の22倍・22分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@日本びっくり速報/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="6120" data-med="30206" data-bestx="182.2" data-avgx="4.94" data-min="2.6"
+ data-created="2025-05-11" data-foreign="0.0" data-name="感動みんなのにほん">
+ <a class="head" href="https://www.youtube.com/@japan_kando_love" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/Ig2X2FyKFKepcsTDMnWXemn6wfqnSBh18a-rT1webMW2DJPLU9BXwTg7wQ3THfy5T0LebZYjjA=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">感動みんなのにほん<small>@japan_kando_love</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>6,120</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>3.0万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>4.94倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>2.6分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>43本</dd></div>
+  <div><dt>開設</dt><dd>2025-05</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=24ACGvUWNxs" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/24ACGvUWNxs/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>最高の食事に出会って幸せ絶頂の瞬間に、まさかの事態で固まる姿が愛おしすぎた😳✨ #海外<em>112万回・登録者の182.2倍・2分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@japan_kando_love/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="culture" data-pick="0" data-pinned="0"
+ data-subs="30500" data-med="136971" data-bestx="34.2" data-avgx="4.49" data-min="24.0"
+ data-created="2025-05-03" data-foreign="0.0" data-name="驚嘆大国・日本【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@驚嘆大国日本" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/bbwU3O4k6c4Bi_9xuHMZFH416ewCcemYOep5Z40QqQbxtHcJylDmvjoJ5HWWFOl9s5jHXQHuxw=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">驚嘆大国・日本【海外の反応】<small>@驚嘆大国日本</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-culture">スポーツ・アニメ・音楽</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>3.0万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>13.7万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>4.49倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>24分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>14本</dd></div>
+  <div><dt>開設</dt><dd>2025-05</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=Sf0_IYV2M_A" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/Sf0_IYV2M_A/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】🇬🇧「日本の小娘がメタルだって？子供騙しか！」🇯🇵イギリスの巨大フェスで嘲笑されたBABYMETALが6万人を熱狂させた理由<em>104万回・登録者の34.2倍・23分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@驚嘆大国日本/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="5410" data-med="21607" data-bestx="213.0" data-avgx="3.99" data-min="13.7"
+ data-created="2025-09-12" data-foreign="0.0" data-name="ニッポンの声【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@ニッポンの声-海外の反応" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/COcUL-_HgpTgnW3Gl2EP6bWGx0H6q7TR03xenzs87cs7_fxd3skfj_MyKf4pBzcUJSFG1SYfHQ=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">ニッポンの声【海外の反応】<small>@ニッポンの声-海外の反応</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>5,410</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>2.2万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>3.99倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>13.7分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>27本</dd></div>
+  <div><dt>開設</dt><dd>2025-09</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=n8NM6E6ohew" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/n8NM6E6ohew/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「日本最高！」なぜ海外セレブ達は日本を選ぶのか？その理由が衝撃だった<em>115万回・登録者の213倍・14分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@ニッポンの声-海外の反応/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="culture" data-pick="0" data-pinned="0"
+ data-subs="3900" data-med="14665" data-bestx="106.3" data-avgx="3.76" data-min="12.6"
+ data-created="2023-03-30" data-foreign="0.67" data-name="じゃぱすぽにゅ〜す">
+ <a class="head" href="https://www.youtube.com/@相撲サムライtv" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/fLcViCAGVAloT7kc50HWP5q5VpHcIdJkR06NfQc91s8wYeCyhfwckHtBvdnU5RFluSbWFfPU=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">じゃぱすぽにゅ〜す<small>@相撲サムライtv</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-culture">スポーツ・アニメ・音楽</span><span class="badge warn" title="直近の長尺タイトルのうち、中国・韓国を出すものの割合">他国比較 67%</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>3,900</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>1.5万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>3.76倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>12.6分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>20本</dd></div>
+  <div><dt>開設</dt><dd>2023-03</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=AJtr8QXVoUs" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/AJtr8QXVoUs/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】スポーツマンシップ０％！韓国が剣道世界大会の決勝で見せた⚫︎⚫︎に日本がブチギレ！その悲惨な末路・・<em>41.5万回・登録者の106.3倍・13分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@相撲サムライtv/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="599" data-med="2218" data-bestx="1340.0" data-avgx="3.7" data-min="5.2"
+ data-created="2026-08-26" data-foreign="0.0" data-name="ジャパンウィズアス">
+ <a class="head" href="https://www.youtube.com/@japanwithus1" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/y2kOOCk8rTJahRCKmna_qUPTX8ldEHSjM3eGof-XfwhlmyJIin8GrxUc_y02nF0_QoYpRbMglsg=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">ジャパンウィズアス<small>@japanwithus1</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>599</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>2,218</dd></div>
+  <div><dt>平均の拡散率</dt><dd>3.7倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>5.2分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>3本</dd></div>
+  <div><dt>開設</dt><dd>2026-08</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=_Dw86McMwKA" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/_Dw86McMwKA/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>日本の布団で寝た翌朝、外国人夫婦の感想は？｜温泉旅館で過ごす一泊<em>80.3万回・登録者の1340倍・4分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@japanwithus1/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="yukkuri" data-pick="0" data-pinned="0"
+ data-subs="1540" data-med="5685" data-bestx="204.1" data-avgx="3.69" data-min="22.3"
+ data-created="2026-10-08" data-foreign="0.93" data-name="世界ざわざわずんだもん">
+ <a class="head" href="https://www.youtube.com/@世界ニュースずんだもん" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/LK_e8D2asdXKrpOIXNWkkeIxdY_U7neeeCyxaDXdPWVP5HccwDXVZXzJ6PkizVTn3Ug9FOgS=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">世界ざわざわずんだもん<small>@世界ニュースずんだもん</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-yukkuri">ゆっくり・ずんだもん解説</span><span class="badge warn" title="直近の長尺タイトルのうち、中国・韓国を出すものの割合">他国比較 93%</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>1,540</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>5,685</dd></div>
+  <div><dt>平均の拡散率</dt><dd>3.69倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>22.3分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>50本</dd></div>
+  <div><dt>開設</dt><dd>2026-10</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=ILvUS_ZDixU" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/ILvUS_ZDixU/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>中国「日本にだけは格の違いを見せる！」→結果、まさかの所で差がつくw【海外の反応・ゆっくり解説】<em>31.4万回・登録者の204.1倍・17分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@世界ニュースずんだもん/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="culture" data-pick="0" data-pinned="0"
+ data-subs="21800" data-med="79241" data-bestx="32.4" data-avgx="3.63" data-min="10.9"
+ data-created="2025-07-25" data-foreign="0.0" data-name="トレンドのたね 【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@トレンドのたね" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/h8RLDYqECocXIrzLHl6_5CMY-LvyFnCJjigZ5Lmwppf4M7tmuuvMfEOrD4y-7YGd1T08pPfPkQ=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">トレンドのたね 【海外の反応】<small>@トレンドのたね</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-culture">スポーツ・アニメ・音楽</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>2.2万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>7.9万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>3.63倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>10.9分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>25本</dd></div>
+  <div><dt>開設</dt><dd>2025-07</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=VDzJvyaAI28" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/VDzJvyaAI28/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】日本の軽自動車が外国人大人気！外国人が日本の軽自動車に乗りたがる理由<em>70.6万回・登録者の32.4倍・9分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@トレンドのたね/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="107000" data-med="384362" data-bestx="8.1" data-avgx="3.59" data-min="27.4"
+ data-created="2025-09-02" data-foreign="0.0" data-name="ゴリラ通信">
+ <a class="head" href="https://www.youtube.com/@通訳ゴリラ" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/nvq9my15oXR_ujGv_TCYh3ZR20uRTBePeAL6-XvXGIYl87JJkD3ZTIpUoA29W3aznK3hqGzBlQ=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">ゴリラ通信<small>@通訳ゴリラ</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>10.7万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>38.4万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>3.59倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>27.4分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>24本</dd></div>
+  <div><dt>開設</dt><dd>2025-09</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=3E6BrOsRXcg" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/3E6BrOsRXcg/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「一生忘れないわ」コスパ旅行のはずが...とてつもない感動経験をしてしまったネキたちまとめ<em>86.6万回・登録者の8.1倍・42分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@通訳ゴリラ/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="4410" data-med="15243" data-bestx="172.3" data-avgx="3.46" data-min="1.8"
+ data-created="2014-05-18" data-foreign="0.0" data-name="世界が称えた日本">
+ <a class="head" href="https://www.youtube.com/@世界が称えた日本-i4v" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/Oa_PbnckBoH0dUiQnF5IgBA7cIvaz-HgQUUR3OAYIqMLk6LkR9yqyXHRtgUV4-cMraqs-MKz2Gw=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">世界が称えた日本<small>@世界が称えた日本-i4v</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>4,410</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>1.5万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>3.46倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>1.8分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>37本</dd></div>
+  <div><dt>開設</dt><dd>2014-05</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=hUoQllySzyo" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/hUoQllySzyo/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「なぜ日本人はこんなに優しいの？」外国人ママが涙した日本人の子どもへの優しさ #海外の反応 #日本旅行 #日本文化<em>76.0万回・登録者の172.3倍・2分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@世界が称えた日本-i4v/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="tech" data-pick="0" data-pinned="0"
+ data-subs="2370" data-med="7663" data-bestx="154.1" data-avgx="3.23" data-min="29.7"
+ data-created="2026-03-05" data-foreign="0.67" data-name="はなまるjapan【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@hanamaru-japan" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/_NaXnnKpnq_r1qy1z5B-Sn18wphXFzEYWFYiXMVCdIJeO-1ynYkkk3CfMfc0i02nDo2ZeJWBbA=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">はなまるJAPAN【海外の反応】<small>@hanamaru-japan</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-tech">技術・ものづくり・企業</span><span class="badge warn" title="直近の長尺タイトルのうち、中国・韓国を出すものの割合">他国比較 67%</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>2,370</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>7,663</dd></div>
+  <div><dt>平均の拡散率</dt><dd>3.23倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>29.7分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>19本</dd></div>
+  <div><dt>開設</dt><dd>2026-03</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=HbjGz2T666M" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/HbjGz2T666M/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「日本の電車はぼったくりだ！」日本の半額だと知り、納品直前で意気揚々と韓国製に変更したエジプト。その1カ月後…世界中が驚愕した衝撃の結末<em>36.5万回・登録者の154.1倍・26分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@hanamaru-japan/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="culture" data-pick="0" data-pinned="0"
+ data-subs="8960" data-med="28812" data-bestx="54.0" data-avgx="3.22" data-min="11.9"
+ data-created="2023-01-22" data-foreign="0.0" data-name="海外の反応animeリアクターず">
+ <a class="head" href="https://www.youtube.com/@animereacters" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/lqXJSb11Jo9dBIW-ubEv1N36Eg6nyEBYh2vUFtDAQ7cwgMW0_WcPEgVnPa0_Ay0j2WbiX8KDSg=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">海外の反応Animeリアクターず<small>@animereacters</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-culture">スポーツ・アニメ・音楽</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>8,960</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>2.9万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>3.22倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>11.9分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>47本</dd></div>
+  <div><dt>開設</dt><dd>2023-01</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=iBgxmrY8l0A" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/iBgxmrY8l0A/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】『ヴィンランド・サガ』作者がアイスランドへ　主催者も驚いたファンの熱気、サイン会は5時間に<em>48.3万回・登録者の54倍・8分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@animereacters/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="18200" data-med="54503" data-bestx="45.3" data-avgx="2.99" data-min="94.5"
+ data-created="2025-05-12" data-foreign="0.0" data-name="世界が惚れこむ日本【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@世界が惚れこむ日本" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/4LwuBJhvpyNvDplNKKXkEVVijqyNG2VneEeUvhYjz-hOxxTadbXbA6Oj3M337mpLZjh2pqRDKA=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">世界が惚れこむ日本【海外の反応】<small>@世界が惚れこむ日本</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>1.8万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>5.5万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>2.99倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>94.5分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>29本</dd></div>
+  <div><dt>開設</dt><dd>2025-05</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=jcxAcjHyLSk" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/jcxAcjHyLSk/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「日本に子供を連れて行っちゃダメ…」日本を旅する子連れ外国人が日本から帰りたくないと願う理由とは？<em>82.5万回・登録者の45.3倍・84分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@世界が惚れこむ日本/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="culture" data-pick="0" data-pinned="0"
+ data-subs="24700" data-med="70983" data-bestx="23.3" data-avgx="2.87" data-min="7.5"
+ data-created="2023-05-01" data-foreign="0.0" data-name="衝撃のjapan【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@japan-in-shock1208" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/O18HR25Nqpsh8Rfpr0jdDQvHTBh-q0i4hMztjgoZtbmN_qwqixZy7FnVEkVYHO3SOLDFnUGLOzQ=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">衝撃のJAPAN【海外の反応】<small>@japan-in-shock1208</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-culture">スポーツ・アニメ・音楽</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>2.5万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>7.1万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>2.87倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>7.5分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>49本</dd></div>
+  <div><dt>開設</dt><dd>2023-05</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=YR4mpHVWXWw" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/YR4mpHVWXWw/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【祝🌸50万再生】イーロン・マスク『日本人を別の国に瞬間移動させたら、そこも日本になる。』　 #海外の反応　#日本人移民を求める声が爆発<em>57.6万回・登録者の23.3倍・1分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@japan-in-shock1208/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="tech" data-pick="0" data-pinned="0"
+ data-subs="2010" data-med="5275" data-bestx="122.7" data-avgx="2.62" data-min="25.7"
+ data-created="2026-10-31" data-foreign="0.27" data-name="世界がざわつく日本【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@世界がざわつく日本" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/GHnIe2wk9mdYOYeb4a8mLrIoghL6-nehtlJEGMisg9TqG8Wtgw9M2kD8DgjOr_e5t8Z5zoee=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">世界がざわつく日本【海外の反応】<small>@世界がざわつく日本</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-tech">技術・ものづくり・企業</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>2,010</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>5,275</dd></div>
+  <div><dt>平均の拡散率</dt><dd>2.62倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>25.7分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>32本</dd></div>
+  <div><dt>開設</dt><dd>2026-10</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=6RNwbYMgiqk" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/6RNwbYMgiqk/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「日本に勝てるわけがない…」技術大国ドイツが絶望し完全放棄。時速500kmで世界を圧倒した日本の超電導リニア<em>24.7万回・登録者の122.7倍・25分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@世界がざわつく日本/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="5420" data-med="13228" data-bestx="73.0" data-avgx="2.44" data-min="4.6"
+ data-created="2026-03-18" data-foreign="0.07" data-name="日本にほれた">
+ <a class="head" href="https://www.youtube.com/@日本にほれた" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/YQTU7dxEjeQ1rAJok4bRwYhDkVSfH5dn6gVAo1y4PSpHbVPe1Ez4bh1m2OEOvUToMUSUPJRPKw=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">日本にほれた<small>@日本にほれた</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>5,420</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>1.3万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>2.44倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>4.6分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>50本</dd></div>
+  <div><dt>開設</dt><dd>2026-03</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=XIzrR-YBzqI" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/XIzrR-YBzqI/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>外国人が驚く日本の雨の日の当たり前6選<em>39.6万回・登録者の73倍・2分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@日本にほれた/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="16800" data-med="40060" data-bestx="12.5" data-avgx="2.38" data-min="12.7"
+ data-created="2020-09-13" data-foreign="0.0" data-name="【海外の反応】メイドインjapan">
+ <a class="head" href="https://www.youtube.com/@世界に誇るメイドインjapan" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/ffrzRWB1wKg4FBdQCRJ3RqeFASGIm_uYmlVdFTwOw-DuQs5qaH7i5Z8UI5WYJyz-usYSzAnKVQ=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">【海外の反応】メイドインJAPAN<small>@世界に誇るメイドインjapan</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>1.7万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>4.0万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>2.38倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>12.7分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>50本</dd></div>
+  <div><dt>開設</dt><dd>2020-09</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=BRuPsOCFHA8" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/BRuPsOCFHA8/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「1日じゃ足りない！」米国に“小さな日本”が誕生！食って遊んで歌える巨大施設に外国人熱狂<em>21.0万回・登録者の12.5倍・12分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@世界に誇るメイドインjapan/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="42000" data-med="98387" data-bestx="147.9" data-avgx="2.34" data-min="1.1"
+ data-created="2019-01-15" data-foreign="0.07" data-name="日本の話">
+ <a class="head" href="https://www.youtube.com/@japanstoryyy" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/Dt3ZRC9BAjNLBc3TfqMngc71frWAswp33o4B1oLygVmMW6PBAPIORtKoNaTq3ex0plCANqr83A=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">日本の話<small>@japanstoryyy</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>4.2万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>9.8万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>2.34倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>1.1分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>50本</dd></div>
+  <div><dt>開設</dt><dd>2019-01</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=-lpPF5UzlQ0" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/-lpPF5UzlQ0/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>ハリウッドの式典に登場した“振袖姿の日本人女優”に世界中が息を呑んだ理由　#海外の反応<em>621万回・登録者の147.9倍・1分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@japanstoryyy/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="tech" data-pick="0" data-pinned="0"
+ data-subs="2990" data-med="6330" data-bestx="54.9" data-avgx="2.12" data-min="29.6"
+ data-created="2026-11-09" data-foreign="0.0" data-name="ニッポンの切り札">
+ <a class="head" href="https://www.youtube.com/@ニッポンの切り札" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/7OpuVCm7CMtZmKGaEJ74Fs67Y9EqhSj97nDrR__KCVhvwhpA6DIrWhnxft3eRkC6ViXSleYCxg=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">ニッポンの切り札<small>@ニッポンの切り札</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-tech">技術・ものづくり・企業</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>2,990</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>6,330</dd></div>
+  <div><dt>平均の拡散率</dt><dd>2.12倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>29.6分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>33本</dd></div>
+  <div><dt>開設</dt><dd>2026-11</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=I7VkiMCL7lc" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/I7VkiMCL7lc/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】パナソニックと九州工業大学が実現した水中の無線通信が凄すぎる！「海では電波は使えない」常識を覆した日本の技術に世界の技術者が絶句<em>16.4万回・登録者の54.9倍・44分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@ニッポンの切り札/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="reversal" data-pick="0" data-pinned="0"
+ data-subs="2390" data-med="5024" data-bestx="46.9" data-avgx="2.1" data-min="24.4"
+ data-created="2026-02-11" data-foreign="0.47" data-name="japanバンザイ劇場">
+ <a class="head" href="https://www.youtube.com/@japan-banzai-theaters" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/ZhqRI4LJRLRFmty0DVSbEnxLWy2TAK-1XR6FRBxIRM8CWEC1NDHGnQ-0eM7qGmosZRrbWJE30eY=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">JAPANバンザイ劇場<small>@japan-banzai-theaters</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-reversal">見下し→逆転</span><span class="badge warn" title="直近の長尺タイトルのうち、中国・韓国を出すものの割合">他国比較 47%</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>2,390</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>5,024</dd></div>
+  <div><dt>平均の拡散率</dt><dd>2.1倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>24.4分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>50本</dd></div>
+  <div><dt>開設</dt><dd>2026-02</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=0EQanG2bI_w" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/0EQanG2bI_w/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「日本でもきっと笑われる…」嫌々日本留学したアメリカ人女子高生が漁師町の小さな定食屋でホームステイ…1年後、空港で娘を迎えた両親が絶句した<em>11.2万回・登録者の46.9倍・24分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@japan-banzai-theaters/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="culture" data-pick="0" data-pinned="0"
+ data-subs="36700" data-med="76493" data-bestx="16.6" data-avgx="2.08" data-min="9.6"
+ data-created="2022-04-07" data-foreign="0.0" data-name="海外ニキたちの声">
+ <a class="head" href="https://www.youtube.com/@海外ニキたちの声" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/hqAMRKTTc4I-nII3BRqnX5QBvCLrf_4w_RXrXdsEgeJHJuSHIP9U2Uq7Pa2TzzyAvrezadYFrg=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">海外ニキたちの声<small>@海外ニキたちの声</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-culture">スポーツ・アニメ・音楽</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>3.7万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>7.6万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>2.08倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>9.6分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>36本</dd></div>
+  <div><dt>開設</dt><dd>2022-04</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=yQkdqbsdQvY" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/yQkdqbsdQvY/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】海外のアーサー王のミームに日本コメがバズるｗ<em>60.9万回・登録者の16.6倍・9分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@海外ニキたちの声/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="culture" data-pick="0" data-pinned="0"
+ data-subs="2220" data-med="4611" data-bestx="33.6" data-avgx="2.08" data-min="16.8"
+ data-created="2026-06-10" data-foreign="0.47" data-name="bb速報">
+ <a class="head" href="https://www.youtube.com/@bbsokuho" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/wdoc2fekY8E6K3t0JZB7w1njKz9GuXDhsa81x2_XzAxPyps9VD9rs8nL5ZTGK9idh_fKWIaWNA=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">BB速報<small>@bbsokuho</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-culture">スポーツ・アニメ・音楽</span><span class="badge warn" title="直近の長尺タイトルのうち、中国・韓国を出すものの割合">他国比較 47%</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>2,220</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>4,611</dd></div>
+  <div><dt>平均の拡散率</dt><dd>2.08倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>16.8分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>50本</dd></div>
+  <div><dt>開設</dt><dd>2026-06</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=6k0SEn3iL5Q" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/6k0SEn3iL5Q/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】U-15女子日本が韓国に6-2逆転に敵将退場…韓国メディアが報じたのは「後半4失点」まで、終了間際のレッドカードには触れず<em>7.5万回・登録者の33.6倍・12分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@bbsokuho/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="14000" data-med="28837" data-bestx="25.4" data-avgx="2.06" data-min="35.0"
+ data-created="2025-12-04" data-foreign="0.27" data-name="世界が驚く日本の力">
+ <a class="head" href="https://www.youtube.com/@japan-world-surprised" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/rQzS7jQJpSgkcszkvcKoOPMEm_Vdd-PrcuGPAFyCElIExjW6M9Nu4T5Xg2yyBOWsts_r1TL1zA=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">世界が驚く日本の力<small>@japan-world-surprised</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>1.4万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>2.9万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>2.06倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>35分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>50本</dd></div>
+  <div><dt>開設</dt><dd>2025-12</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=Xl9sCH0IAg8" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/Xl9sCH0IAg8/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「見せてもらおうか、日本の実力とやらを」イタリアの鉄道技師団が日本の在来線に乗ったわずか5分後、全員が沈黙した理由<em>35.5万回・登録者の25.4倍・32分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@japan-world-surprised/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="yukkuri" data-pick="0" data-pinned="0"
+ data-subs="25500" data-med="50546" data-bestx="14.4" data-avgx="1.98" data-min="18.2"
+ data-created="2023-08-01" data-foreign="0.53" data-name="天子のワダイ">
+ <a class="head" href="https://www.youtube.com/@tenko-topic" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/AqqDfWGr2iBMZDBX2zMaZE4Nc6RMUiHkhxSEm3pcd9zwvLjTwY7Vs911p6hksU7LWgVoE3Gh=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">天子のワダイ<small>@tenko-topic</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-yukkuri">ゆっくり・ずんだもん解説</span><span class="badge warn" title="直近の長尺タイトルのうち、中国・韓国を出すものの割合">他国比較 53%</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>2.5万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>5.1万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>1.98倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>18.2分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>50本</dd></div>
+  <div><dt>開設</dt><dd>2023-08</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=BGDUGNwrKY0" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/BGDUGNwrKY0/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【中国大誤算】日本の高市内閣に反撃され大慌て・・・ｗ【ずんだもん＆ゆっくり解説】<em>36.8万回・登録者の14.4倍・18分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@tenko-topic/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="353000" data-med="683411" data-bestx="6.2" data-avgx="1.94" data-min="3.1"
+ data-created="2021-07-22" data-foreign="0.0" data-name="速報">
+ <a class="head" href="https://www.youtube.com/@sokuhou-" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/SV04hLtGw_De8rSICvCTQjOpU2CG7Oqvu0ob_THwphfFZmonZ74HWd7_JfBQfUrKQPSEqp_d1g=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">速報<small>@sokuhou-</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>35.3万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>68.3万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>1.94倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>3.1分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>48本</dd></div>
+  <div><dt>開設</dt><dd>2021-07</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=1ZbgfduiTJU" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/1ZbgfduiTJU/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>日本人さん、海外の飯テロに呼ばれてもいないのに集まってしまうwww<em>219万回・登録者の6.2倍・3分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@sokuhou-/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="12200" data-med="23201" data-bestx="224.1" data-avgx="1.9" data-min="47.5"
+ data-created="2026-09-10" data-foreign="0.07" data-name="外国人目線のニッポン">
+ <a class="head" href="https://www.youtube.com/@japanpov365" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/XAeU13LlbeT2FGZ2FeJmbqO8a1oEmRHT-8EzE0Fxvhm7onqh51Pos4C_zRUWog3K00t2JiNOiA=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">外国人目線のニッポン<small>@japanpov365</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>1.2万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>2.3万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>1.9倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>47.5分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>41本</dd></div>
+  <div><dt>開設</dt><dd>2026-09</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=-v-zbCPEXvA" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/-v-zbCPEXvA/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】中国と日本の高速鉄道を乗り比べた英国人…あまりの違いに言葉を失った理由とは!<em>273万回・登録者の224.1倍・59分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@japanpov365/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="61100" data-med="111873" data-bestx="18.2" data-avgx="1.83" data-min="12.2"
+ data-created="2024-04-16" data-foreign="0.0" data-name="ミラクルjapan">
+ <a class="head" href="https://www.youtube.com/@japan-ij9hh" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/PEGWkhPdhzqrk8ez9-txMgpe_dYw5ZfKgsvZt4PWbj7yAjCdorIqzcLZ5f3rLSrR9Gu9DxNQOg=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">ミラクルJAPAN<small>@japan-ij9hh</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>6.1万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>11.2万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>1.83倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>12.2分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>18本</dd></div>
+  <div><dt>開設</dt><dd>2024-04</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=5mWz9mZjbFE" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/5mWz9mZjbFE/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>「次は外野席で応援したい」甲子園に魅了された外国人<em>111万回・登録者の18.2倍・13分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@japan-ij9hh/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="tech" data-pick="0" data-pinned="0"
+ data-subs="1460" data-med="2598" data-bestx="50.7" data-avgx="1.78" data-min="45.4"
+ data-created="2026-10-26" data-foreign="0.0" data-name="世界の目・日本の底力">
+ <a class="head" href="https://www.youtube.com/@worldseyejapanpower" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/5l0iDf-jaOrwUjWYyHB870b-Z9xTlZhn_Wa9Fx5zV4stR4JBQ5Z5PiJMiP9fc6NDjA1tmaqWudA=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">世界の目・日本の底力<small>@worldseyejapanpower</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-tech">技術・ものづくり・企業</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>1,460</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>2,598</dd></div>
+  <div><dt>平均の拡散率</dt><dd>1.78倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>45.4分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>16本</dd></div>
+  <div><dt>開設</dt><dd>2026-10</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=cxlU-7q1qA8" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/cxlU-7q1qA8/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】世界最先端をひた走る日本の核融合発電！実用化への歴史的快挙になぜ世界中が注目？<em>7.4万回・登録者の50.7倍・40分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@worldseyejapanpower/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="culture" data-pick="0" data-pinned="0"
+ data-subs="24600" data-med="43527" data-bestx="7.6" data-avgx="1.77" data-min="10.1"
+ data-created="2023-07-12" data-foreign="0.0" data-name="ずんぴっく">
+ <a class="head" href="https://www.youtube.com/@zunda_picks" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/P0hafxM_6uJwxiR1PRtgtzWKhKqLE7lIxrM9-5emxSvnydGAjHNZk4OamkV4nDYy7APcLnD5Fg=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">ずんぴっく<small>@zunda_picks</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-culture">スポーツ・アニメ・音楽</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>2.5万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>4.4万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>1.77倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>10.1分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>35本</dd></div>
+  <div><dt>開設</dt><dd>2023-07</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=8pDBDfcO9ts" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/8pDBDfcO9ts/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>海外イラストレーター、日本の文房具・画材クオリティに絶句してしまうww【海外の反応】<em>18.7万回・登録者の7.6倍・11分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@zunda_picks/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="reversal" data-pick="0" data-pinned="0"
+ data-subs="11400" data-med="20031" data-bestx="27.8" data-avgx="1.76" data-min="9.0"
+ data-created="2024-10-03" data-foreign="0.0" data-name="万国アノニマス">
+ <a class="head" href="https://www.youtube.com/@万国アノニマス-s3c" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/H8psw_uTiZucMNA55cjlb9P2K_zp6nuzh_jwMr85tVfCYNdrfQBi7b1ZatLg5DtyW_XtMcl7hQ=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">万国アノニマス<small>@万国アノニマス-s3c</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-reversal">見下し→逆転</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>1.1万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>2.0万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>1.76倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>9分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>50本</dd></div>
+  <div><dt>開設</dt><dd>2024-10</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=nd4bVNaOeC0" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/nd4bVNaOeC0/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>外国人「日本人だけ違うゲームやってるだろ…」GTA6を別ゲーに変えた日本人に世界が衝撃【海外の反応】<em>31.7万回・登録者の27.8倍・7分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@万国アノニマス-s3c/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="1820" data-med="3039" data-bestx="1059.5" data-avgx="1.67" data-min="20.4"
+ data-created="2020-09-07" data-foreign="0.07" data-name="ニッポンに夢中">
+ <a class="head" href="https://www.youtube.com/@muchuunanippon" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/p2YbLLf6_uFM874Abp5KVNlcfDUAet4IlJznzb8gBpHZgD5uWrZ4i5THWkJEFT_dSyOApBOdRw=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">ニッポンに夢中<small>@muchuunanippon</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>1,820</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>3,039</dd></div>
+  <div><dt>平均の拡散率</dt><dd>1.67倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>20.4分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>37本</dd></div>
+  <div><dt>開設</dt><dd>2020-09</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=14z305kXnK4" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/14z305kXnK4/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>「まだ来て1時間だよ!?」初来日のオランダ人家族、秋葉原で買い物が止まらなくなった理由【海外の反応】<em>193万回・登録者の1059.5倍・13分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@muchuunanippon/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="story" data-pick="0" data-pinned="0"
+ data-subs="104000" data-med="170894" data-bestx="10.8" data-avgx="1.64" data-min="28.3"
+ data-created="2024-10-02" data-foreign="0.4" data-name="世界が驚くjapan">
+ <a class="head" href="https://www.youtube.com/@sekaigaodorokujapan" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/07_pkF1gSRACBddwd8YK71zUBcLFC3jaN-Q91xejcdwQoQgojk-CMzCTxY3-q9HWaeEr9SwXBqc=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">世界が驚くJAPAN<small>@sekaigaodorokujapan</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-story">人物の物語（長尺）</span><span class="badge warn" title="直近の長尺タイトルのうち、中国・韓国を出すものの割合">他国比較 40%</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>10.4万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>17.1万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>1.64倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>28.3分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>6本</dd></div>
+  <div><dt>開設</dt><dd>2024-10</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=kR7OiTLdStc" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/kR7OiTLdStc/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>日本武術は偽物だ！嘲笑った外国人教授が5分後…スタジオが驚愕した理由とは…【海外の反応】<em>112万回・登録者の10.8倍・26分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@sekaigaodorokujapan/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="yukkuri" data-pick="0" data-pinned="0"
+ data-subs="84300" data-med="128954" data-bestx="13.2" data-avgx="1.53" data-min="31.6"
+ data-created="2023-10-12" data-foreign="0.67" data-name="ニッポンすんだ村">
+ <a class="head" href="https://www.youtube.com/@nippon-sundamura" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/Z4kVX662MJFNzo0gMVCQqyfbZnDFzlAYTJZPIqPu1lvFlG7yVqq0caOjYe-OHbaZydFbFemQ7A=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">ニッポンすんだ村<small>@nippon-sundamura</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-yukkuri">ゆっくり・ずんだもん解説</span><span class="badge warn" title="直近の長尺タイトルのうち、中国・韓国を出すものの割合">他国比較 67%</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>8.4万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>12.9万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>1.53倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>31.6分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>50本</dd></div>
+  <div><dt>開設</dt><dd>2023-10</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=Z7asS5vSBlY" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/Z7asS5vSBlY/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【自業自得】韓国「どうせ日本は折れるｗ」日本大使館の建設を9年間妨害した結果…「頼むから建ててくれ！」と泣きつく末路ｗ【海外の反応・ゆっくり解説】<em>111万回・登録者の13.2倍・22分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@nippon-sundamura/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="4450" data-med="6406" data-bestx="7.6" data-avgx="1.44" data-min="96.1"
+ data-created="2010-12-08" data-foreign="0.27" data-name="そこには訳がある">
+ <a class="head" href="https://www.youtube.com/@訳がある176" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/xNz6osVSf6Vg8eNYuPiWMo6nZGkma6A3xWMWTUN6vuUD_BXOvjzkA-mi5d3xLv45rn7s0jXQ=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">そこには訳がある<small>@訳がある176</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>4,450</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>6,406</dd></div>
+  <div><dt>平均の拡散率</dt><dd>1.44倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>96.1分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>50本</dd></div>
+  <div><dt>開設</dt><dd>2010-12</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=uEI-p_cuTaM" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/uEI-p_cuTaM/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>「これが私たちが鼻で笑っていた日本なのか？」東京に到着したイラン国営放送のエリート制作陣12人が羽田空港で衝撃を受けた理由<em>3.4万回・登録者の7.6倍・51分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@訳がある176/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="6070" data-med="8712" data-bestx="10.7" data-avgx="1.44" data-min="8.2"
+ data-created="2025-07-30" data-foreign="0.0" data-name="日本図鑑【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@nihonzukan-tyanneru" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/RhPf_xgqILKmvtNL4qg8FwvKGEcjAhE4kPNKzTacQIWFVrkopMc0qhF4J__vrExzCJAXbU02G7w=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">日本図鑑【海外の反応】<small>@nihonzukan-tyanneru</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>6,070</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>8,712</dd></div>
+  <div><dt>平均の拡散率</dt><dd>1.44倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>8.2分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>50本</dd></div>
+  <div><dt>開設</dt><dd>2025-07</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=L2LRIhPnhXQ" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/L2LRIhPnhXQ/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「週3回通ってる」日本の&quot;ラウンドワン&quot;がアメリカで社会現象になった理由とは<em>6.5万回・登録者の10.7倍・8分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@nihonzukan-tyanneru/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="culture" data-pick="0" data-pinned="0"
+ data-subs="43800" data-med="58464" data-bestx="1.5" data-avgx="1.33" data-min="14.9"
+ data-created="2021-09-12" data-foreign="0.0" data-name="lily&amp;">
+ <a class="head" href="https://www.youtube.com/@lily_reaction" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/NQJpBBRI4dtG1pn69eVQKpjJWG4YiY72_GlhyWQH3PUlvMVyByAiY-y2sLudijb4kZOvTDEYlaI=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">Lily&amp;<small>@lily_reaction</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-culture">スポーツ・アニメ・音楽</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>4.4万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>5.8万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>1.33倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>14.9分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>12本</dd></div>
+  <div><dt>開設</dt><dd>2021-09</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=LW07fqhXlpc" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/LW07fqhXlpc/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【 海外の反応 】 進撃の巨人 - 4×17＜断罪＞<em>6.4万回・登録者の1.5倍・15分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@lily_reaction/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="yukkuri" data-pick="0" data-pinned="0"
+ data-subs="153000" data-med="200093" data-bestx="5.9" data-avgx="1.31" data-min="35.4"
+ data-created="2023-10-03" data-foreign="0.6" data-name="ずんだ探検隊">
+ <a class="head" href="https://www.youtube.com/@ずんだ探検隊" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/wd2ALLFmCu2k_ESn4FJSJw_fspofPWCsaO7YLiy9C-TZKKIpnZ0p1wtOM4xjvVlhY2jPvbepSA=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">ずんだ探検隊<small>@ずんだ探検隊</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-yukkuri">ゆっくり・ずんだもん解説</span><span class="badge warn" title="直近の長尺タイトルのうち、中国・韓国を出すものの割合">他国比較 60%</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>15.3万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>20.0万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>1.31倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>35.4分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>50本</dd></div>
+  <div><dt>開設</dt><dd>2023-10</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=4h2mZTF_SmA" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/4h2mZTF_SmA/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>中国「日本は遅れすぎ！」→結果、大変なことに…【海外の反応・ゆっくり解説】<em>89.9万回・登録者の5.9倍・18分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@ずんだ探検隊/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="culture" data-pick="0" data-pinned="0"
+ data-subs="17700" data-med="21555" data-bestx="16.8" data-avgx="1.22" data-min="28.5"
+ data-created="2025-05-10" data-foreign="0.0" data-name="nipponの力【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@nipponnochikara1" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/6uWu5vCHeQaurNy8iF2y1yLRgH4yQrc8S3Y_GMatchYY62s2V0ZS3YOnLZGd95eNM1hQcLRtFw=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">NIPPONの力【海外の反応】<small>@nipponnochikara1</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-culture">スポーツ・アニメ・音楽</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>1.8万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>2.2万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>1.22倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>28.5分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>50本</dd></div>
+  <div><dt>開設</dt><dd>2025-05</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=Qa8i47EJhRU" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/Qa8i47EJhRU/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>『海外の反応』【驚愕】「本当に重要な唯一の異世界アニメだ…」米フォーブス誌が絶賛した早すぎた神作とスポンサー倒産の危機を乗り越えた職人魂『聖戦士ダンバイン』『NIPPONの力』<em>29.8万回・登録者の16.8倍・29分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@nipponnochikara1/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="story" data-pick="0" data-pinned="0"
+ data-subs="8550" data-med="10438" data-bestx="10.7" data-avgx="1.22" data-min="14.1"
+ data-created="2025-11-10" data-foreign="0.07" data-name="世界が驚いた日本【海外の反応">
+ <a class="head" href="https://www.youtube.com/@sekai_ga_odoroku" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/4Wktq-czAktpBt89gqWv5hEyMjbX7jbY_OyoX4zjwr5B4RdH6SkYArP8v1fiuTUIijB726kNSko=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">世界が驚いた日本【海外の反応<small>@sekai_ga_odoroku</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-story">人物の物語（長尺）</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>8,550</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>1.0万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>1.22倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>14.1分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>17本</dd></div>
+  <div><dt>開設</dt><dd>2025-11</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=oozv7TPW6i0" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/oozv7TPW6i0/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「ただの人間でいられる」大物セレブが“日本の日常”を愛するワケ #日本絶賛 #親日家 #ハリウッド俳優 #海外セレブ<em>9.1万回・登録者の10.7倍・9分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@sekai_ga_odoroku/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="13900" data-med="15094" data-bestx="5.2" data-avgx="1.09" data-min="9.8"
+ data-created="2025-11-14" data-foreign="0.0" data-name="kimono nesan">
+ <a class="head" href="https://www.youtube.com/@kimononesan" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/9HjLv1SjOBDc9SQfHOFYft-Ws7Fo9I0EJZv74gkd1mO17PwqOwPIv7_6736dPBsR_Ggg-AKHJQ=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">KIMONO NESAN<small>@kimononesan</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>1.4万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>1.5万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>1.09倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>9.8分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>10本</dd></div>
+  <div><dt>開設</dt><dd>2025-11</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=2HdsEhO8xMg" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/2HdsEhO8xMg/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>辛口評価を連発した男が日本の食べ放題に行った結果<em>7.2万回・登録者の5.2倍・1分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@kimononesan/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="21300" data-med="20651" data-bestx="15.1" data-avgx="0.97" data-min="17.1"
+ data-created="2024-05-01" data-foreign="0.0" data-name="日本のリアル">
+ <a class="head" href="https://www.youtube.com/@realjapan22" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/JrhFka0tmsDXK-aAn0I184s2PvLf-7c1neuBZig0eD4rhXIYEsFfTpZpzERfRlHHRjX6jU-C=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">日本のリアル<small>@realjapan22</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>2.1万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>2.1万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.97倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>17.1分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>26本</dd></div>
+  <div><dt>開設</dt><dd>2024-05</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=olmMXKeB724" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/olmMXKeB724/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「これが日本のスシローか！」NY初進出に現地民が騒然！1皿800円でも「安すぎる」と大絶賛！<em>32.2万回・登録者の15.1倍・15分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@realjapan22/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="story" data-pick="0" data-pinned="0"
+ data-subs="1910" data-med="1566" data-bestx="101.3" data-avgx="0.82" data-min="33.0"
+ data-created="2026-05-30" data-foreign="0.0" data-name="世界が驚くjapan【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@sekai_ga_odoroku_nihon" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/DwcFYDCpMqbmlqz6-ernUEoeNOu21fwMFb2uupzjUp5AmV16I1dWqh6849Iz_S7e-THzIzCbeq0=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">世界が驚くJAPAN【海外の反応】<small>@sekai_ga_odoroku_nihon</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-story">人物の物語（長尺）</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>1,910</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>1,566</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.82倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>33分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>30本</dd></div>
+  <div><dt>開設</dt><dd>2026-05</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=Lqx4pO2XiP0" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/Lqx4pO2XiP0/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「うちのカツに、カレーだと!?」廃業寸前のオーストリアのスキー場食堂が日本人のカツカレーを拒んだ結果…吹雪で足止めされた63人に奇跡が！？<em>19.3万回・登録者の101.3倍・30分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@sekai_ga_odoroku_nihon/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="story" data-pick="0" data-pinned="0"
+ data-subs="753000" data-med="603735" data-bestx="2.7" data-avgx="0.8" data-min="31.5"
+ data-created="2021-01-03" data-foreign="0.0" data-name="ボンソワールtv bonsoirtv">
+ <a class="head" href="https://www.youtube.com/@bonsoirtv" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/FSyfsxiDZxoMIiu3h0jOpS5OapkWpX9LHERWrJ_-zsxvhP9LwTJPv87tjroVOkrb3Xa_OqVlJg=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">ボンソワールTV BonSoirTV<small>@bonsoirtv</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-story">人物の物語（長尺）</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>75.3万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>60.4万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.8倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>31.5分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>10本</dd></div>
+  <div><dt>開設</dt><dd>2021-01</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=TppN54SArlE" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/TppN54SArlE/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>洋食って何？初来日のフランス人娘がハンバーグとオムライスを食べた結果...<em>204万回・登録者の2.7倍・19分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@bonsoirtv/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="2920" data-med="2177" data-bestx="133.1" data-avgx="0.75" data-min="11.5"
+ data-created="2024-06-21" data-foreign="0.15" data-name="日本に来てみたら">
+ <a class="head" href="https://www.youtube.com/@nihon_hakken_reaction" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/ZFxmxMJyue3AUgcPa7bf22kTKFfwE0_AEVIbL2jOL0OQLs2JqI1k9D9KYZiRyD4oKR5Vu41iEA=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">日本に来てみたら<small>@nihon_hakken_reaction</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>2,920</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>2,177</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.75倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>11.5分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>13本</dd></div>
+  <div><dt>開設</dt><dd>2024-06</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=6V6o3Lwgc4w" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/6V6o3Lwgc4w/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>秋の東京に初めて来た“幸福度1位の国”フィンランドの女性が、「日本人はおしゃべりです」と言い切った理由【海外の反応】<em>38.9万回・登録者の133.1倍・12分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@nihon_hakken_reaction/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="39400" data-med="27623" data-bestx="1.4" data-avgx="0.7" data-min="29.2"
+ data-created="2023-07-23" data-foreign="0.0" data-name="花火丸のスゴいよ日本食 ! ">
+ <a class="head" href="https://www.youtube.com/@スゴいよ日本食amazingjapanese" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/Kc15W0nU84Lt3AoPR9waf2LHeRUMvTEFbWXHc_IY0h_ypODCQASDb2zWOQd6Lj1WgpSKkKEY=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">花火丸のスゴいよ日本食 ! <small>@スゴいよ日本食amazingjapanese</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>3.9万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>2.8万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.7倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>29.2分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>10本</dd></div>
+  <div><dt>開設</dt><dd>2023-07</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=nBFW6tEp1Rw" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/nBFW6tEp1Rw/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>人生初のカウンター寿司に感動！「全部10点満点」<em>5.7万回・登録者の1.4倍・21分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@スゴいよ日本食amazingjapanese/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="culture" data-pick="0" data-pinned="0"
+ data-subs="12400" data-med="8449" data-bestx="22.2" data-avgx="0.68" data-min="20.1"
+ data-created="2024-05-20" data-foreign="0.07" data-name="japan特報">
+ <a class="head" href="https://www.youtube.com/@japan_tokuhou" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/FLBlPXBzy0YoK0lxef59BMYtKlQUlGOHgZQxJiAyNLxikLC1sdE_TfjKf_ZYk_bvDzh9oBjwgw=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">JAPAN特報<small>@japan_tokuhou</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-culture">スポーツ・アニメ・音楽</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>1.2万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>8,449</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.68倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>20.1分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>42本</dd></div>
+  <div><dt>開設</dt><dd>2024-05</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=kpJkjnndmXo" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/kpJkjnndmXo/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「まるで理解できない」海外のアニメーター驚愕させ、大きな話題を呼んだ『ラストエグザイル』。CG推しの時代に世界を席巻した日本アニメとは<em>27.5万回・登録者の22.2倍・16分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@japan_tokuhou/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="26900" data-med="17364" data-bestx="5.4" data-avgx="0.65" data-min="28.9"
+ data-created="2025-09-07" data-foreign="0.07" data-name="ニッポン称賛アワー【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@ニッポン称賛アワー" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/g1vCO1ZQR2eg1YsyeVwU_Akyxajzbg-3dt3aF2gcmH-p5A3piWMNUOWigx_IEjW_8R2_JO1r_rE=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">ニッポン称賛アワー【海外の反応】<small>@ニッポン称賛アワー</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>2.7万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>1.7万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.65倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>28.9分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>21本</dd></div>
+  <div><dt>開設</dt><dd>2025-09</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=7urLWht3p54" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/7urLWht3p54/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「なぜ貧しい日本に行くの？」修学旅行に猛反対したブラジルの医学生たちが、羽田に着いて1分で言葉を失った理由<em>14.5万回・登録者の5.4倍・27分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@ニッポン称賛アワー/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="story" data-pick="0" data-pinned="0"
+ data-subs="28600" data-med="17999" data-bestx="15.2" data-avgx="0.63" data-min="20.8"
+ data-created="2025-04-07" data-foreign="0.0" data-name="驚愕japan 〜世界が驚いた日本〜">
+ <a class="head" href="https://www.youtube.com/@kyogaku_japan" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/8QVG_wQ9eBL7tGja0UvqpdskJkgQiePvYV2iQGEKkqO3a3g2LUqZs8Elv79muwQK3Sd0v8qip60=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">驚愕JAPAN 〜世界が驚いた日本〜<small>@kyogaku_japan</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-story">人物の物語（長尺）</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>2.9万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>1.8万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.63倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>20.8分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>35本</dd></div>
+  <div><dt>開設</dt><dd>2025-04</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=612-OYrXRZM" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/612-OYrXRZM/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b> 【海外の反応】「買ったのは日本人だけだ」本国でシングルにもならなかった英国バンドの曲が、1972年の初来日で日本公演の13曲目にだけ置かれた理由<em>43.6万回・登録者の15.2倍・20分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@kyogaku_japan/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="yukkuri" data-pick="0" data-pinned="0"
+ data-subs="46200" data-med="28710" data-bestx="2.1" data-avgx="0.62" data-min="15.7"
+ data-created="2021-04-24" data-foreign="0.53" data-name="ゆっくり韓国事件簿【ゆっくり解説】">
+ <a class="head" href="https://www.youtube.com/@ゆっくり韓国事件簿ゆっくり解" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/ytc/AIdro_kzh3gN1G3-AzPl1O_aHZMtQ-dqzlWFszoDEeuA20VMXg=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">ゆっくり韓国事件簿【ゆっくり解説】<small>@ゆっくり韓国事件簿ゆっくり解</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-yukkuri">ゆっくり・ずんだもん解説</span><span class="badge warn" title="直近の長尺タイトルのうち、中国・韓国を出すものの割合">他国比較 53%</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>4.6万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>2.9万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.62倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>15.7分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>8本</dd></div>
+  <div><dt>開設</dt><dd>2021-04</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=XlcIyHRfu5Q" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/XlcIyHRfu5Q/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【ゆっくり解説】イ・ジェミョン、人選ミスで政治生命危機。支持率低下で責任をアメリカに転嫁<em>9.6万回・登録者の2.1倍・19分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@ゆっくり韓国事件簿ゆっくり解/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="2000" data-med="1228" data-bestx="17.9" data-avgx="0.61" data-min="13.0"
+ data-created="2026-05-13" data-foreign="0.07" data-name="しば通信 【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@shiba_tsushin" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/LVt0pKE7BcKZjRQ3n-wV5gr5P86PmN_IOAl7b4HQ3KDSf750QvjI5gZfb_mX1_za-f3QStgX=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">しば通信 【海外の反応】<small>@shiba_tsushin</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>2,000</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>1,228</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.61倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>13分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>15本</dd></div>
+  <div><dt>開設</dt><dd>2026-05</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=5C4245lrUAM" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/5C4245lrUAM/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「アニメは現実だった！」日本の高校生の“当たり前の放課後”に世界が衝撃 #日本の高校生 #日本の学校<em>3.6万回・登録者の17.9倍・11分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@shiba_tsushin/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="yukkuri" data-pick="0" data-pinned="0"
+ data-subs="105000" data-med="61231" data-bestx="6.8" data-avgx="0.58" data-min="33.8"
+ data-created="2023-08-03" data-foreign="0.0" data-name="おまめさん">
+ <a class="head" href="https://www.youtube.com/@omamesan0707" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/0c7lv5R0MxDb6T7QXi6O40O1_Bxz0XvJ_Ckix_MVzWeHHVYSaxX7u7tQvfLk-IBTvtkGuEAQDQ=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">おまめさん<small>@omamesan0707</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-yukkuri">ゆっくり・ずんだもん解説</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>10.5万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>6.1万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.58倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>33.8分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>8本</dd></div>
+  <div><dt>開設</dt><dd>2023-08</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=voSpGs-Gmuo" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/voSpGs-Gmuo/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【実話】アノニマスが日本を攻撃した結果【ずんだもん＆ゆっくり解説】<em>71.9万回・登録者の6.8倍・20分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@omamesan0707/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="culture" data-pick="0" data-pinned="0"
+ data-subs="108000" data-med="62534" data-bestx="2.1" data-avgx="0.58" data-min="39.5"
+ data-created="2025-07-22" data-foreign="0.71" data-name="海外から見た日本">
+ <a class="head" href="https://www.youtube.com/@海外から見た日本japan" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/-5KYsCGGsP3ZPG32D03oHCjdrbq2l9P800wTPWpTUxNeLP7Y2R_PUZ1sRgFQFSAko5eArvUJOg=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">海外から見た日本<small>@海外から見た日本japan</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-culture">スポーツ・アニメ・音楽</span><span class="badge warn" title="直近の長尺タイトルのうち、中国・韓国を出すものの割合">他国比較 71%</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>10.8万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>6.3万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.58倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>39.5分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>14本</dd></div>
+  <div><dt>開設</dt><dd>2025-07</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=jEygSx1uJX4" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/jEygSx1uJX4/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>「もう来ないで!!」韓国サッカーがついに永久追放確定！「日本を超えた」と信じていた韓国女子サッカー…多発する問題行為を元代表が言い訳するも完全論破された理由【海外の反応】<em>22.7万回・登録者の2.1倍・21分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@海外から見た日本japan/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="158000" data-med="90845" data-bestx="4.9" data-avgx="0.57" data-min="24.4"
+ data-created="2022-08-11" data-foreign="0.0" data-name="セカトモ">
+ <a class="head" href="https://www.youtube.com/@foreigners_reaction" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/w6Mr1-s5VSPadqjzIww8Hx7Ejjwikfszzj1k9b5Zrl0ekIq0YXo1yUFsbFo-H1XTRhPH3h8vLQ=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">セカトモ<small>@foreigners_reaction</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>15.8万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>9.1万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.57倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>24.4分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>28本</dd></div>
+  <div><dt>開設</dt><dd>2022-08</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=bbAAI-SU_xc" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/bbAAI-SU_xc/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>外国人驚愕！最高すぎる日本の鮨体験　 #和牛 #外国人 #寿司<em>77.8万回・登録者の4.9倍・2分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@foreigners_reaction/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="92900" data-med="45652" data-bestx="4.6" data-avgx="0.49" data-min="16.7"
+ data-created="2022-10-04" data-foreign="0.0" data-name="まほろばjapan">
+ <a class="head" href="https://www.youtube.com/@japan3061" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/ZCgl0x1v1HFjeUoP0g3dj3adpHt_XrCAn6zTF0KM6TZ3ffqafQyBfJlI2TWGzn4ZKOonVIJP4w=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">まほろばJAPAN<small>@japan3061</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>9.3万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>4.6万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.49倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>16.7分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>43本</dd></div>
+  <div><dt>開設</dt><dd>2022-10</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=RVz5ekZlbZk" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/RVz5ekZlbZk/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「子供にカツ丼なんて食べさせるんじゃなかった！」母国の肉料理が苦手なイギリス人娘に日本のカツ丼を食べさせたら...帰国後かつ丼ロスで大暴れ！収拾不可能にw<em>42.3万回・登録者の4.6倍・17分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@japan3061/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="113000" data-med="45299" data-bestx="3.8" data-avgx="0.4" data-min="11.9"
+ data-created="2024-11-07" data-foreign="0.0" data-name="世界がハマるニッポン【外国人に聞いてみた】">
+ <a class="head" href="https://www.youtube.com/@sekahama" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/kAn85eKxjl3xEGBM7_ErHZpujC9loKFNlcHBo9-Pjqdjd-w3mBCR16Ts2ZWlGaKEAHeIpwIV=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">世界がハマるニッポン【外国人に聞いてみた】<small>@sekahama</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>11.3万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>4.5万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.4倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>11.9分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>39本</dd></div>
+  <div><dt>開設</dt><dd>2024-11</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=SDs22qqZfaE" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/SDs22qqZfaE/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>65歳で初来日「母国に帰れなくなった理由」<em>43.2万回・登録者の3.8倍・1分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@sekahama/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="culture" data-pick="0" data-pinned="0"
+ data-subs="5060" data-med="1976" data-bestx="16.1" data-avgx="0.39" data-min="16.6"
+ data-created="2025-10-31" data-foreign="0.0" data-name="日本ふしぎ発見【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@日本ふしぎ発見海外反応" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/VkAEm6xhr4iKohQC5tv1gH1I4zpxzwqqDxBCmhQCXRuf7WH2efRLiz5D84S9iFmU2s21tVh6=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">日本ふしぎ発見【海外の反応】<small>@日本ふしぎ発見海外反応</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-culture">スポーツ・アニメ・音楽</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>5,060</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>1,976</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.39倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>16.6分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>50本</dd></div>
+  <div><dt>開設</dt><dd>2025-10</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=TCB2uhllm3o" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/TCB2uhllm3o/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】米グラミー賞が認めた日本人アーティスト10選！日本のＪ POPが全米で熱狂を呼ぶ理由<em>8.1万回・登録者の16.1倍・19分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@日本ふしぎ発見海外反応/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="reversal" data-pick="0" data-pinned="0"
+ data-subs="330000" data-med="122994" data-bestx="3.6" data-avgx="0.37" data-min="34.3"
+ data-created="2022-03-08" data-foreign="0.93" data-name="メイドインjapan【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@japan118" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/xLmVy6RuKS0mVgWcBfEGrhSzNZxLbROsP8hxfm0_DYUGi7EZf1ZGLM6GqoW4UpqVQc8Ki_x_=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">メイドインJAPAN【海外の反応】<small>@japan118</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-reversal">見下し→逆転</span><span class="badge warn" title="直近の長尺タイトルのうち、中国・韓国を出すものの割合">他国比較 93%</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>33.0万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>12.3万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.37倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>34.3分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>49本</dd></div>
+  <div><dt>開設</dt><dd>2022-03</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=vZoutugs4NQ" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/vZoutugs4NQ/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】遂に、韓国仲間はずれ!?　日本を拒んだ韓国に各国「では韓国抜きで」　外されたのは韓国だった（ASEAN拡大国防相会議・米日豪比4か国会談）<em>120万回・登録者の3.6倍・27分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@japan118/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="594" data-med="193" data-bestx="61.1" data-avgx="0.32" data-min="22.0"
+ data-created="2025-09-17" data-foreign="0.0" data-name="執事タカの海外レポート">
+ <a class="head" href="https://www.youtube.com/@執事タカの海外レポート" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/9j-j8J-DBAXiuqGfZPb2JiTWSMfTmDcQfAInZugZgDa_tYIk4WNhKmFeQZR5XfAorKtHBN2mIw=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">執事タカの海外レポート<small>@執事タカの海外レポート</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>594</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>193</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.32倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>22分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>11本</dd></div>
+  <div><dt>開設</dt><dd>2025-09</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=uErB9UDRQsY" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/uErB9UDRQsY/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「一口食べた瞬間、正直ショックでした」日本の食べ物に言葉を失った外国人たち<em>3.6万回・登録者の61.1倍・22分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@執事タカの海外レポート/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="culture" data-pick="0" data-pinned="0"
+ data-subs="9600" data-med="2851" data-bestx="97.9" data-avgx="0.3" data-min="5.4"
+ data-created="2026-01-22" data-foreign="0.07" data-name="林檎japan通信【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@ringojapan" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/powBj7lJKMlWbrvBpnOLLVhztnPbZUSLnQNVU6shYZ9Xvw5B3QHP0tJQKQ1kdp1erT-TV_XkhA=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">林檎JAPAN通信【海外の反応】<small>@ringojapan</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-culture">スポーツ・アニメ・音楽</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>9,600</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>2,851</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.3倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>5.4分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>50本</dd></div>
+  <div><dt>開設</dt><dd>2026-01</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=UG6g9RsXIf0" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/UG6g9RsXIf0/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【ハリウッド騒然!?】海外「まるで地面から浮いてるみたいｗ」浜辺美波の華やかな振袖姿と美しい足さばきに世界中から絶賛の嵐！#海外の反応<em>94.0万回・登録者の97.9倍・9分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@ringojapan/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="tech" data-pick="0" data-pinned="0"
+ data-subs="34400" data-med="10159" data-bestx="7.6" data-avgx="0.3" data-min="18.8"
+ data-created="2020-07-24" data-foreign="0.07" data-name="【海外の反応】世界に誇る日本の技術 【日本すごい】">
+ <a class="head" href="https://www.youtube.com/@日本の技術と海外の反応" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/hyQH3Cm126zeK6t__cSyXwaiQ4cPRzS3DerYCiHmLz7em7j1SJrvo0jV9podOOsjgCpqCfNG6PY=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">【海外の反応】世界に誇る日本の技術 【日本すごい】<small>@日本の技術と海外の反応</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-tech">技術・ものづくり・企業</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>3.4万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>1.0万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.3倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>18.8分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>49本</dd></div>
+  <div><dt>開設</dt><dd>2020-07</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=MpX1jT6ZAbk" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/MpX1jT6ZAbk/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【衝撃】銅の時代が終了？日本が見つけた「炭素の電線」カーボンナノチューブが凄すぎる｜住友電工・日本ゼオン<em>26.2万回・登録者の7.6倍・20分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@日本の技術と海外の反応/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="yukkuri" data-pick="0" data-pinned="0"
+ data-subs="275000" data-med="79257" data-bestx="4.3" data-avgx="0.29" data-min="51.7"
+ data-created="2022-04-29" data-foreign="0.0" data-name="世界の未解明ミステリー【ゆっくり解説】">
+ <a class="head" href="https://www.youtube.com/@w-mystery" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/LavOqQ701R9oVu1PhFXy25REL_Y7dkng7TB3fCMbL1bWSqWxVXVUITx5CXEbunJj7mDsn-36Mw=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">世界の未解明ミステリー【ゆっくり解説】<small>@w-mystery</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-yukkuri">ゆっくり・ずんだもん解説</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>27.5万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>7.9万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.29倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>51.7分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>41本</dd></div>
+  <div><dt>開設</dt><dd>2022-04</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=3D24GmvzGgg" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/3D24GmvzGgg/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>600年間、間違っていた！ついにここまで判明したヴォイニッチ手稿の謎【ゆっくり解説】<em>119万回・登録者の4.3倍・37分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@w-mystery/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="1350000" data-med="395904" data-bestx="0.5" data-avgx="0.29" data-min="18.4"
+ data-created="2020-11-08" data-foreign="0.0" data-name="ファビオ飯 /イタリア料理人の世界">
+ <a class="head" href="https://www.youtube.com/@chef_fabio" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/V1XwBBiHQyg0iZx28Hk7TV2NwpD01j5_HEyOTuNckQFnV4EAI04zXCvxg10SEEz_IqnkUgZZNA=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">ファビオ飯 /イタリア料理人の世界<small>@chef_fabio</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>135万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>39.6万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.29倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>18.4分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>8本</dd></div>
+  <div><dt>開設</dt><dd>2020-11</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=EE-zLnInJSk" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/EE-zLnInJSk/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【欲望飯！】イタリアンシェフがたどり着いた！ラーメン二郎パスタ｜新作です<em>64.1万回・登録者の0.5倍・13分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@chef_fabio/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="993" data-med="259" data-bestx="8.2" data-avgx="0.26" data-min="19.0"
+ data-created="2026-08-13" data-foreign="0.0" data-name="世界が息をのむ日本【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@sekaigaikiwonomunihon" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/95RAZr7qAjDOYQnrkGkKMWyik66ibOEV3iSnz0Ya_CFdvuOS-0bNsGD41N8IhQ9K0azsP15ha-w=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">世界が息をのむ日本【海外の反応】<small>@sekaigaikiwonomunihon</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>993</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>259</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.26倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>19分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>50本</dd></div>
+  <div><dt>開設</dt><dd>2026-08</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=smKKbdZUFcE" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/smKKbdZUFcE/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「アメリカの高級紙が日本を異例の大報道！」急加速するアメリカの日本化現象に全世界が絶句<em>8,109回・登録者の8.2倍・19分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@sekaigaikiwonomunihon/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="culture" data-pick="0" data-pinned="0"
+ data-subs="11700" data-med="3045" data-bestx="3.0" data-avgx="0.26" data-min="19.0"
+ data-created="2025-09-20" data-foreign="0.27" data-name="japanの未来">
+ <a class="head" href="https://www.youtube.com/@japanの未来" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/FsqMRpjWY3_M34akZqiyxdgcEB5Soz7wFPZRD5R3qhObmSzU-M2uD5xmJ-UBLE1iv1W74iiPVjM=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">Japanの未来<small>@japanの未来</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-culture">スポーツ・アニメ・音楽</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>1.2万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>3,045</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.26倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>19分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>36本</dd></div>
+  <div><dt>開設</dt><dd>2025-09</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=fV1dPi_iXe4" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/fV1dPi_iXe4/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】AI「世界を知らなくても、日本だけで満足です。」英国記者「日本人は海外を知らなすぎる」…AIが完全否定…その理由に衝撃<em>3.5万回・登録者の3倍・17分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@japanの未来/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="185000" data-med="35067" data-bestx="1.7" data-avgx="0.19" data-min="13.3"
+ data-created="2020-06-21" data-foreign="0.53" data-name="にほんのチカラ">
+ <a class="head" href="https://www.youtube.com/@にほんのチカラ" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/ytc/AIdro_nsfyZWq72R-VR2VIPuv1mtxQSLGD5pQTK3huVkbeZqqDY=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">にほんのチカラ<small>@にほんのチカラ</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span><span class="badge warn" title="直近の長尺タイトルのうち、中国・韓国を出すものの割合">他国比較 53%</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>18.5万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>3.5万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.19倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>13.3分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>50本</dd></div>
+  <div><dt>開設</dt><dd>2020-06</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=_aa6TRWBPDI" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/_aa6TRWBPDI/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「日本は追い込まれたぞ！」隣国の外交官が第7鉱区の探査費用「日本が8割負担」を突きつけるも…日本側の一言で即座に交渉終了！【にほんのチカラ】<em>31.2万回・登録者の1.7倍・12分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@にほんのチカラ/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="tech" data-pick="0" data-pinned="0"
+ data-subs="137000" data-med="24514" data-bestx="6.0" data-avgx="0.18" data-min="21.2"
+ data-created="2023-11-14" data-foreign="0.07" data-name="いいねjapan">
+ <a class="head" href="https://www.youtube.com/@japan-iine" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/F1Ljk80i0rM6WxQyaYRcLhtYL49QQH_2CpUb4nM0QU0krB9pOJl2HBhrdh18qOEEWnW0YbDQ2g=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">いいねJAPAN<small>@japan-iine</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-tech">技術・ものづくり・企業</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>13.7万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>2.5万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.18倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>21.2分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>25本</dd></div>
+  <div><dt>開設</dt><dd>2023-11</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=inpO0Vo5OH8" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/inpO0Vo5OH8/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「トヨタ？日本の大衆車に負けるわけないだろ…！」ドイツの大手自動車メーカーCEOが笑った37年後…大敗を認めた本当の理由<em>82.1万回・登録者の6倍・25分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@japan-iine/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="culture" data-pick="0" data-pinned="0"
+ data-subs="74200" data-med="13123" data-bestx="2.0" data-avgx="0.18" data-min="23.7"
+ data-created="2024-11-15" data-foreign="0.13" data-name="感動大国・日本【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@emotional-japanese" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/xG3DSeRFPm4Lau9BHc9MdeGJwvf-PxzDqWCuvilRkhEKB9aRjKwbZHvKzs01wWjgMNZNGiEYOsY=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">感動大国・日本【海外の反応】<small>@emotional-japanese</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-culture">スポーツ・アニメ・音楽</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>7.4万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>1.3万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.18倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>23.7分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>41本</dd></div>
+  <div><dt>開設</dt><dd>2024-11</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=ptm8Sr4DmWE" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/ptm8Sr4DmWE/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】43年前の日本の歌に世界が追いついた！山下達郎『クリスマス・イブ』に外国人「これが80年代の日本の音楽なのか!?」1988年のJR東海CMにも涙【クリスマス・エクスプレス】<em>15.0万回・登録者の2倍・14分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@emotional-japanese/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="tech" data-pick="0" data-pinned="0"
+ data-subs="16600" data-med="3035" data-bestx="22.0" data-avgx="0.18" data-min="53.4"
+ data-created="2026-07-23" data-foreign="0.07" data-name="あっぱれjapan劇場【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@あっぱれjapan劇場" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/7uK6cUiB3q0LJsT5RsdnXMD2TiLaFTFgFmAHIWG4a4CndPv0L_cPD6gAb3EYTH_gkdBE_KnS0Q=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">あっぱれJAPAN劇場【海外の反応】<small>@あっぱれjapan劇場</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-tech">技術・ものづくり・企業</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>1.7万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>3,035</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.18倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>53.4分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>50本</dd></div>
+  <div><dt>開設</dt><dd>2026-07</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=MyNM_4p-feo" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/MyNM_4p-feo/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】東京ドーム2,100個分！日本の国土が急拡大！世界中が日本の無人島に大注目している理由<em>36.5万回・登録者の22倍・52分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@あっぱれjapan劇場/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="tech" data-pick="0" data-pinned="0"
+ data-subs="53300" data-med="8008" data-bestx="3.1" data-avgx="0.15" data-min="96.8"
+ data-created="2009-08-20" data-foreign="0.07" data-name="明治時代の経済">
+ <a class="head" href="https://www.youtube.com/@明治時代の経済" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/bQ2eVaIFoyTRu9X-Cqtf5_oXj1IYHa7wfdnZQ_doiw7kl3rGTGnjmAete8aJsk6TbvWZR6eyWQ=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">明治時代の経済<small>@明治時代の経済</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-tech">技術・ものづくり・企業</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>5.3万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>8,008</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.15倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>96.8分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>50本</dd></div>
+  <div><dt>開設</dt><dd>2009-08</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=1-k-uLNqwJI" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/1-k-uLNqwJI/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「核より恐ろしい兵器だ！」米国も中国も警戒する日本の新兵器…世界各国が導入を求める驚愕の理由！<em>16.7万回・登録者の3.1倍・81分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@明治時代の経済/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="yukkuri" data-pick="0" data-pinned="0"
+ data-subs="75900" data-med="10351" data-bestx="3.0" data-avgx="0.14" data-min="21.0"
+ data-created="2023-01-18" data-foreign="0.0" data-name="日本人のふしぎ【ゆっくり解説】">
+ <a class="head" href="https://www.youtube.com/@wonder_japanese" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/S7TPqy102ex-jzD_-qEgeu1R0EGIpDGFGSBB_5f0F2OIXIMsrn42oINcdbT_Too4FbaKsFJruxc=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">日本人のふしぎ【ゆっくり解説】<small>@wonder_japanese</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-yukkuri">ゆっくり・ずんだもん解説</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>7.6万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>1.0万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.14倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>21分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>50本</dd></div>
+  <div><dt>開設</dt><dd>2023-01</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=M7fsT9YZCZY" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/M7fsT9YZCZY/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>「これ…食べ物？」訪日外国人3687万人も目を疑った日本の秋の果物７選【ゆっくり解説】【海外の反応】<em>22.6万回・登録者の3倍・20分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@wonder_japanese/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="tech" data-pick="0" data-pinned="0"
+ data-subs="24800" data-med="3360" data-bestx="2.4" data-avgx="0.14" data-min="22.2"
+ data-created="2025-05-28" data-foreign="0.0" data-name="世界が驚いた日本の力【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@世界が驚いた日本の力" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/yYt3vZgHEO4MzspRE9W3QcOgCqgnX7Su9ldo38HUVa4bPTQiimAMjPZR7fJRpjdNkCzstADp=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">世界が驚いた日本の力【海外の反応】<small>@世界が驚いた日本の力</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-tech">技術・ものづくり・企業</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>2.5万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>3,360</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.14倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>22.2分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>42本</dd></div>
+  <div><dt>開設</dt><dd>2025-05</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=Bnz6Xz0dMTI" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/Bnz6Xz0dMTI/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「なぜ捨てたんだ!?」USスチール買収直後、日本製鉄の技術者が廃棄場で発見したものに米国人職人が絶句<em>5.9万回・登録者の2.4倍・20分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@世界が驚いた日本の力/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="31100" data-med="3980" data-bestx="0.3" data-avgx="0.13" data-min="9.1"
+ data-created="2025-06-23" data-foreign="0.0" data-name="マジですげぇ.ニッポン">
+ <a class="head" href="https://www.youtube.com/@マジですげぇ.ニッポン" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/gUbSp3CJFHe5hXdrmV9UtPm_y2pxQTVvT8iAdc9Tw5IV6Ir2fYR_FRBO84ySJiOU4iukYoBmyQ=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">マジですげぇ.ニッポン<small>@マジですげぇ.ニッポン</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>3.1万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>3,980</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.13倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>9.1分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>9本</dd></div>
+  <div><dt>開設</dt><dd>2025-06</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=yjNaMRyF4rk" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/yjNaMRyF4rk/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>「日本に住みたい！」外国人の心を鷲掴みにした日本の魅力8選！part179【海外の反応】<em>1.1万回・登録者の0.3倍・8分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@マジですげぇ.ニッポン/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="tech" data-pick="0" data-pinned="0"
+ data-subs="8020" data-med="1071" data-bestx="3.7" data-avgx="0.13" data-min="23.4"
+ data-created="2026-01-04" data-foreign="0.0" data-name="世界が驚いた日本の心【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@世界が驚いた日本の心" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/wSpUeCLuyoKdcjB-5Wqt-CNOMBXskknwsQq03PZ0d7-pj0-wRLbmwX2mX-PBy34ptMELm8ZaFHY=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">世界が驚いた日本の心【海外の反応】<small>@世界が驚いた日本の心</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-tech">技術・ものづくり・企業</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>8,020</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>1,071</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.13倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>23.4分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>50本</dd></div>
+  <div><dt>開設</dt><dd>2026-01</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=nFsjVTeKsko" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/nFsjVTeKsko/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「40年前に掘り尽くした遺跡だ！」日本人がマヤ文明の遺跡をさらに地下10mまで掘った結果…歴史が約200年さかのぼった&quot;衝撃の真実&quot;とは？<em>3.0万回・登録者の3.7倍・21分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@世界が驚いた日本の心/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="yukkuri" data-pick="0" data-pinned="0"
+ data-subs="3750" data-med="396" data-bestx="23.6" data-avgx="0.11" data-min="14.9"
+ data-created="2023-09-10" data-foreign="0.53" data-name="日本歴史探求家つんだもん">
+ <a class="head" href="https://www.youtube.com/@japantsunda" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/8cxYeWll0BPi3nCRmVtnD2AJiYIcWpApnur7AQjt7wGOAwySn5xm4wb_HWGdtrWmfvyUjJf95Q=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">日本歴史探求家つんだもん<small>@japantsunda</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-yukkuri">ゆっくり・ずんだもん解説</span><span class="badge warn" title="直近の長尺タイトルのうち、中国・韓国を出すものの割合">他国比較 53%</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>3,750</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>396</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.11倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>14.9分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>9本</dd></div>
+  <div><dt>開設</dt><dd>2023-09</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=uckzUXLlcCc" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/uckzUXLlcCc/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>中国「困るのは日本の方だｗ」→輸入停止で終わるはずだった日本のホタテ、中国抜きで復活した理由…【海外の反応・ゆっくり解説】<em>8.9万回・登録者の23.6倍・13分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@japantsunda/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="10200" data-med="1025" data-bestx="0.4" data-avgx="0.1" data-min="21.6"
+ data-created="2025-09-16" data-foreign="0.0" data-name="無双ジャパン">
+ <a class="head" href="https://www.youtube.com/@musoujapan" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/nmw9PCZym0yDjfFU1IG9DIW3XCVWTvdjzBLi0VQvA4sF5PEYswYRUbjP84Bu0HDJHiOzxVDQ=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">無双ジャパン<small>@musoujapan</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>1.0万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>1,025</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.1倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>21.6分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>4本</dd></div>
+  <div><dt>開設</dt><dd>2025-09</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=W-6sx1XX1rQ" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/W-6sx1XX1rQ/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>人気動画・外国人が日本で言葉を失った瞬間88選【1時間まとめ】<em>4,006回・登録者の0.4倍・59分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@musoujapan/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="yukkuri" data-pick="0" data-pinned="0"
+ data-subs="195000" data-med="15708" data-bestx="0.5" data-avgx="0.08" data-min="21.4"
+ data-created="2023-03-23" data-foreign="0.87" data-name="くるま好き研究所【クルマ系・ゆっくり解説】">
+ <a class="head" href="https://www.youtube.com/@kurumalove-kenkyujyo" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/xc9ZfWdAzP9wskH9A9sYUINwPg6QRGkaJnWKA4BKqbIefPmO2XrPyByN8EK81rJys-mmMCp8eqQ=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">くるま好き研究所【クルマ系・ゆっくり解説】<small>@kurumalove-kenkyujyo</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-yukkuri">ゆっくり・ずんだもん解説</span><span class="badge warn" title="直近の長尺タイトルのうち、中国・韓国を出すものの割合">他国比較 87%</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>19.5万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>1.6万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.08倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>21.4分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>31本</dd></div>
+  <div><dt>開設</dt><dd>2023-03</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=sRPZdcQLfjY" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/sRPZdcQLfjY/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>韓国「日本の三桁番号とか余裕ｗ」→結果、手も足も出ないw【海外の反応・ゆっくり解説】<em>10.5万回・登録者の0.5倍・18分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@kurumalove-kenkyujyo/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="354000" data-med="29149" data-bestx="2.2" data-avgx="0.08" data-min="33.0"
+ data-created="2021-10-19" data-foreign="0.0" data-name="japanの品格">
+ <a class="head" href="https://www.youtube.com/@japandignity" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/dbiu55g_j3n7F4FMXMJ81jcCjdHyrpgUqKXYmMkvG5mzemnpUrPBky07O6lAQFGsO_WqCOvvSDM=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">JAPANの品格<small>@japandignity</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>35.4万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>2.9万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.08倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>33分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>32本</dd></div>
+  <div><dt>開設</dt><dd>2021-10</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=Mt_ck_fQJ7M" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/Mt_ck_fQJ7M/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>「日本で奇跡が…」イギリス人の日本一人旅！1008<em>78.6万回・登録者の2.2倍・38分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@japandignity/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="story" data-pick="0" data-pinned="0"
+ data-subs="16700" data-med="1211" data-bestx="38.0" data-avgx="0.07" data-min="23.6"
+ data-created="2026-04-08" data-foreign="0.07" data-name="japan感動速報【海外の反応】">
+ <a class="head" href="https://www.youtube.com/@jp-kandou-news" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/HEnfpP78tVxTZtHQD2cgXb0FS7gN-4dOBraAVyjLPvY4ld1klAD0n_NSOoUlFPioDNo9UINj=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">JAPAN感動速報【海外の反応】<small>@jp-kandou-news</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-story">人物の物語（長尺）</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>1.7万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>1,211</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.07倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>23.6分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>50本</dd></div>
+  <div><dt>開設</dt><dd>2026-04</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=Pp5WKI7Y8z0" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/Pp5WKI7Y8z0/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「神様が800万？いるわけないだろ」日本の16歳の少女にイギリスTVが八百万の神を笑った結果…たった1行の答えに記者が絶句<em>63.4万回・登録者の38倍・24分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@jp-kandou-news/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="translate" data-pick="0" data-pinned="0"
+ data-subs="178000" data-med="11884" data-bestx="0.8" data-avgx="0.07" data-min="15.2"
+ data-created="2024-04-04" data-foreign="0.0" data-name="気になる日本">
+ <a class="head" href="https://www.youtube.com/@kininarunihon" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/fhmKFQkEOK5ugLFIws264b1ezNoiCU3QWiFOeWX0wrrYtEJP3bZ8hpW7-Mjyx4vscBDZThvL=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">気になる日本<small>@kininarunihon</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-translate">海外の人の動画を和訳</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>17.8万</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>1.2万</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0.07倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>15.2分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>10本</dd></div>
+  <div><dt>開設</dt><dd>2024-04</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=vTiPg7wbB2c" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/vTiPg7wbB2c/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「日本食はそれだけじゃない！」SNS映えを気にしない日本の食体験<em>14.1万回・登録者の0.8倍・14分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@kininarunihon/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article><article class="card" data-type="tech" data-pick="0" data-pinned="0"
+ data-subs="3010" data-med="0" data-bestx="52.4" data-avgx="0.0" data-min="10.0"
+ data-created="2026-11-13" data-foreign="0.0" data-name="買い物ジャパン">
+ <a class="head" href="https://www.youtube.com/@kaimono-japan" target="_blank" rel="noopener">
+  <img class="av" loading="lazy" src="https://yt3.ggpht.com/SqOXXESTR49hc_Igr7yhGz78xtkDQCVAxSo2nd-X88UvPLOdLjf__BRC_zWnZE7NWcBFpwSKyw=s88-c-k-c0x00ffffff-no-rj" alt="">
+  <span class="nm">買い物ジャパン<small>@kaimono-japan</small></span>
+  <span class="go">開く ↗</span>
+ </a>
+ <div class="tags"><span class="badge t-tech">技術・ものづくり・企業</span></div>
+ 
+ <dl class="stats">
+  <div><dt>登録者</dt><dd>3,010</dd></div>
+  <div><dt>長尺の再生（中央値）</dt><dd>0</dd></div>
+  <div><dt>平均の拡散率</dt><dd>0倍</dd></div>
+  <div><dt>長尺の長さ</dt><dd>10分</dd></div>
+  <div><dt>直近90日の長尺</dt><dd>12本</dd></div>
+  <div><dt>開設</dt><dd>2026-11</dd></div>
+ </dl>
+ <a class="best" href="https://www.youtube.com/watch?v=CkV7te4dHzI" target="_blank" rel="noopener">
+  <img loading="lazy" src="https://i.ytimg.com/vi/CkV7te4dHzI/mqdefault.jpg" alt="">
+  <span class="bt"><b>直近90日でいちばん伸びた長尺</b>【海外の反応】「パーツの天国にいる」日本のラジコンに外国人が手ぶらで帰れなくなった／日本が大好き！日本は素晴らしい！<em>15.8万回・登録者の52.4倍・8分</em></span></a>
+ <a class="vids" href="https://www.youtube.com/@kaimono-japan/videos" target="_blank" rel="noopener">動画一覧を開く ↗</a>
+</article></div>
+</main>
+<script>
+const g=document.getElementById('all'),cards=[...g.children],orig=cards.slice();let f='all';
+function apply(){const q=document.getElementById('q').value.trim().toLowerCase(),s=document.getElementById('sort').value,nof=document.getElementById('nof').checked;
+ let list=s==='default'?orig.slice():cards.slice().sort((a,b)=>s==='created'?b.dataset.created.localeCompare(a.dataset.created):(+b.dataset[s]-+a.dataset[s]));
+ let n=0;list.forEach(c=>{const ok=(f==='all'||(f==='pick'?c.dataset.pick==='1':c.dataset.type===f))&&(!q||c.dataset.name.includes(q))&&(!nof||+c.dataset.foreign<0.3);
+  c.style.display=ok?'':'none';if(ok)n++;g.appendChild(c)});document.getElementById('cnt').textContent=n+'件';
+ try{localStorage.setItem('bm',JSON.stringify({f,s,nof}))}catch(e){}}
+document.querySelectorAll('.bar .chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('.bar .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');f=b.dataset.f;apply()});
+['q','sort','nof'].forEach(id=>document.getElementById(id).addEventListener('input',apply));
+try{const p=JSON.parse(localStorage.getItem('bm')||'{}');if(p.f){f=p.f;document.querySelectorAll('.bar .chip').forEach(x=>x.classList.toggle('on',x.dataset.f===f))}if(p.s)document.getElementById('sort').value=p.s;if(p.nof)document.getElementById('nof').checked=true}catch(e){}
+apply();
+</script>
+</body></html>
